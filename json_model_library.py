@@ -88,6 +88,23 @@ class ModelLibrary:
 	def values(self):
 		return {self.archive(e['path']):self.read(e['path']) for e in self.entries if self.info(e)['valid']}
 
+	def export_selected(self,document,pointer,destination,replace=False):
+		"""Export independently of registration; never overwrite managed data directly."""
+		from json_settings import SETTINGS
+		out=Path(destination).resolve()
+		if out==SETTINGS.resolve() or out==self.registry or out.parent==self.directory:
+			raise ValueError('Choose an export destination outside the Model Library and application settings.')
+		if out.exists() and not replace:raise FileExistsError('Output exists: '+str(out))
+		document.export_model(pointer,out)
+		return out
+
+	def check_selected_archive(self,name,document_path=None):
+		"""Protect the open document and application settings from archive replacement."""
+		from json_settings import SETTINGS
+		dest=self.archive(name).resolve()
+		if dest==SETTINGS.resolve() or (document_path and dest==Path(document_path).resolve()):
+			raise ValueError('Archive destination must differ from the current document and application settings.')
+
 	def import_file(self,source,name=None,replace=False):
 		p=Path(source).resolve();raw=p.read_bytes();Document(strict_load(raw.decode('utf-8-sig')))
 		return self.import_bytes(raw,name or p.name,source=p,replace=replace)

@@ -24,6 +24,7 @@ usage: json_editor.py [-h] [--version] [--file FILE | --new NEW]
                       --insert-model INSERT_MODEL INSERT_MODEL INSERT_MODEL |
                       --replace-model REPLACE_MODEL REPLACE_MODEL |
                       --export-model EXPORT_MODEL EXPORT_MODEL |
+                      --export-and-register-model EXPORT_AND_REGISTER_MODEL EXPORT_AND_REGISTER_MODEL |
                       --rename-model RENAME_MODEL RENAME_MODEL |
                       --duplicate-model DUPLICATE_MODEL DUPLICATE_MODEL |
                       --export-library-model EXPORT_LIBRARY_MODEL EXPORT_LIBRARY_MODEL |
@@ -111,6 +112,8 @@ options:
                         Replace: POINTER MODEL.
   --export-model, --export-template EXPORT_MODEL EXPORT_MODEL
                         Export node value: POINTER FILE.
+  --export-and-register-model EXPORT_AND_REGISTER_MODEL EXPORT_AND_REGISTER_MODEL
+                        Export node value and archive a copy: POINTER FILE.
   --rename-model RENAME_MODEL RENAME_MODEL
                         Rename archive: NAME NEW_NAME.
   --duplicate-model DUPLICATE_MODEL DUPLICATE_MODEL

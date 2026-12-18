@@ -1,6 +1,6 @@
-# Design decisions — JSON_editor_CLI V1.0.0
+# Design decisions — JSON_editor_CLI V1.1.0 (development checkpoint)
 
-All predecessor decisions remain binding unless explicitly superseded. Only project identity, release numbering, default library directory, examples placement and documentation organization change in this baseline.
+All predecessor decisions remain binding unless explicitly superseded. V1.0.0 changed identity and distribution layout; the V1.1 development checkpoint extends appearance settings and model export without changing document semantics.
 
 | Area | Binding decision |
 |---|---|
@@ -22,10 +22,14 @@ Preview Copy and Tools Copy text copy all current in-memory JSON, including unsa
 
 ## Editing semantics
 
-The original reference is the value at open or node initialization, not last save. Returning to it clears Modified. Restore uses RAM, not the current model file. Models are not live links. Container structural changes are distinct from child-only edits; insertion solely from a model is not a manual parent edit. Save/Save As preserve session indicators; Close/Open/Reload reset them. No `*.models.json` or `*.meta.json` document sidecars are produced. Legacy sidecars are ignored.
+The original reference is the value at open or node initialization, not last save. Returning to it clears Modified. Restore uses RAM, not the current model file. Models are not live links. Container structural changes are distinct from child-only edits; insertion from a model marks the direct receiving container Modified, including an object, array or root. The inserted subtree starts with fresh, unmodified references. Ancestors are not automatically marked. Undo/Redo, deletion restoring the original structure and Restore Original Value update the indicator consistently. This supersedes the earlier model-only insertion exception (057–063). Save/Save As preserve session indicators; Close/Open/Reload reset them. No `*.models.json` or `*.meta.json` document sidecars are produced. Legacy sidecars are ignored.
 
 ## Compatibility and migration
 
 Registry version 1 stays unchanged. Legacy `source_path` is normalized to `import_path`, informational only; unknown origins remain blank. Legacy template CLI aliases are retained, not used as new GUI terminology. Custom library paths are not rewritten automatically. Read the migration instructions in the README before copying personal libraries. The previous application preference location is retained to avoid losing existing geometry/font/view settings.
 
 See [historical decisions](history/LEGACY_DESIGN_DECISIONS.md) for the original record.
+
+## V1.1 checkpoint decisions
+
+Color theme is edited through the existing `appearance.theme` setting, not a second preference. Theme-only Apply preserves the effective library. Export-and-register is intentionally a two-stage operation: an independent external export followed by the existing archive transaction. A successful export survives a subsequent registration failure or cancellation. Managed paths are protected; no new model reference is added to the edited node. GUI and CLI share archive/export safety checks. The agreed Windows installer technology is WiX 5.0.2 with Burn (build-only); installer integration and release automation are outside this checkpoint.

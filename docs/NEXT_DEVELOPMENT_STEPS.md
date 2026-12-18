@@ -1,10 +1,9 @@
 # Next development steps
 
-1. Extract JSON_editor_CLI V1.0.0 into a separate directory on Windows. Back up personal settings and libraries; migrate only as described in the README.
-2. Verify `python -m tkinter`, `python json_editor.py --version`, `python json_editor.py --help`, `python json_editor.py --file tests/fixtures/settings.json --expand-all`.
-3. Check File and node menus, Manage Models paths and Import Path, model insertion, Modified and original-value restoration, rename/move/duplicate, Undo/Redo, Save/Save As and reopening, themes across restart and recursive copy. Verify small-window scrolling and Windows DPI/red-cell rendering.
-4. Check `--list-models`, `--model-library-info`, `--validate-model-library`, `--get-setting appearance.theme`, `--set-setting appearance.theme light`, and `--file tests/fixtures/settings.json --print-node /build`. Use copies for mutations; restore the preferred theme. Verify native Windows clipboard and PowerShell quoting.
-5. Report acceptance and collect subsequent numbered requests; no further revision is approved. Implement only on explicit request.
-6. Optional: agree on a dedicated Git repository, license, remote and initial `v1.0.0` tag. XF integration remains external through CLI/API.
+1. Review this phase 1–2 revision 3 checkpoint on `develop/v1.1.0`; preserve the local LICENSE, .gitignore, settings, models and stable v1.0.0 tag.
+2. Test Editor Settings Apply/Cancel/Restore Defaults, View synchronization and startup; verify export-and-register including archive conflicts, auto-save confirmation, unsaved edits and CLI with PowerShell quoting. Check native Windows clipboard and small-window rendering.
+3. Rerun the complete revision 3 suite on Windows, check for callback exceptions and manually verify Modified on direct receiving containers, Undo/Redo and restore; commit reviewed changes only after Windows acceptance.
+4. Implement production MSI and Burn installer (013–041); WiX 5.0.2 lab tested by user with .NET SDK 10.0.405. Production prerequisite detection, upgrade, repair and user data protection still require development and real Windows validation. Review tool support/licensing before public release.
+5. Implement/review GitHub Actions and release packaging (042–052), generate actual MSI, EXE, ZIP and SHA-256 checksums, then validate, merge and tag v1.1.0. No final release yet.
 
-Do not reintroduce Drag & Drop, document sidecars, persistent provenance or nonstandard JSON types without an explicit new decision.
+No Drag & Drop, sidecars, persistent provenance or nonstandard JSON types without an explicit new decision.

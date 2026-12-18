@@ -240,10 +240,10 @@ class Editor:
 	def dismiss_outside(self,event):
 		if self.popup is not None and not str(event.widget).startswith(str(self.popup)+'.') and event.widget!=self.popup:self.close_popup(False)
 	def menu_enabled(self,label):
-		file_actions=('Close','Save','Save As…','Reload','Validate Document','Validate Selected Property','Go to JSON Pointer…','Copy JSON Pointer','Copy text','Format JSON','Add to Model Library…','Save Selected as Model…','Show Original Value…','Show Model Information…','Copy Model Path','Show Model in File Explorer')
+		file_actions=('Close','Save','Save As…','Reload','Validate Document','Validate Selected Property','Go to JSON Pointer…','Copy JSON Pointer','Copy text','Format JSON','Add to Model Library…','Save Selected as Model…','Save Selected as Model and Add to Library…','Show Original Value…','Show Model Information…','Copy Model Path','Show Model in File Explorer')
 		edits=('Add child','Add property','Add array item','Edit value / type','Rename','Duplicate','Delete','Move up','Move down','Undo','Redo','Insert from Model…','Replace from Model…','Restore Original Value','Clear Model Reference')
 		if label in file_actions+edits and not self.document_open:return False
-		if self.readonly and label in edits+('Save','Save As…','New…','New from Model…','Save Selected as Model…'):return False
+		if self.readonly and label in edits+('Save','Save As…','New…','New from Model…','Save Selected as Model…','Save Selected as Model and Add to Library…'):return False
 		if label in ('Show Model Information…','Copy Model Path','Show Model in File Explorer','Clear Model Reference'):
 			return bool(self.doc.model_path(self.selected()))
 		if label=='Restore Original Value':return self.doc.modified(self.selected()) or any(self.doc.modified(p) for p in self.node_ids if p.startswith(self.selected()+'/')) or not self.doc.session.equal(self.doc.original_value(self.selected()),self.doc.get(self.selected()))
@@ -263,7 +263,7 @@ class Editor:
 			if label=='Add child':return isinstance(v,(dict,list)) or isinstance(parent,(dict,list))
 		return True
 	def menu_description(self,label):
-		return {'Show Original Value…':'Display the value captured at the start of this node’s editing session.','Restore Original Value':'Restore the original value or subtree; this is undoable.','Show Model Information…':'Show the model used to initialize this node.','Copy Model Path':'Copy the archived model path.','Show Model in File Explorer':'Open the model directory.','Clear Model Reference':'Clear the model reference for the selected subtree without changing JSON.','Show Model Column':'Toggle the session model indicator.','Show Model Path Column':'Toggle the archived model path.','Show Modified Column':'Toggle the manual modification indicator.','Show Valid Column':'Toggle the validation indicator.','Close':'Close the current JSON document without exiting the editor.','About JSON_editor_CLI':'Show package version, runtime and platform information.','Add property':'Add a named property to this object.','Add array item':'Append a value to this array.','Delete':'Remove the selected node after confirmation.','Save':'Write the current JSON document.','Reload':'Reload the document from disk.','Validate Document':'Validate all JSON values and update the Valid column.','Validate Selected Property':'Validate the selected subtree and update ancestor status.','Add child':'Insert a property or an array item.','Edit value / type':'Modify the selected node.','Copy text':'Copy formatted JSON text to the clipboard.','Add to Model Library…':'Archive the current saved and validated document.','Editor Settings…':'Configure the model library location and startup behavior.','Copy JSON Pointer':'Copy the unambiguous node path.','New…':'Create a new document.','Open…':'Open an existing JSON file.','Save As…':'Save to a different file.','Exit':'Close the editor after checking unsaved changes.','Rename':'Rename the selected object key.','Duplicate':'Create an independent copy of the selected node.','Move up':'Move the selected node before its sibling.','Move down':'Move the selected node after its sibling.','Undo':'Reverse the last document change.','Redo':'Restore the last undone change.','Expand all':'Expand every node.','Collapse all':'Collapse all child nodes.','Light theme':'Switch to the light appearance.','Dark theme':'Switch to the dark appearance.','Go to JSON Pointer…':'Navigate to a node by its JSON Pointer.','Show Type Column':'Show or hide JSON value types.','Show Value Column':'Show or hide value previews.','Show JSON Preview':'Show or hide the JSON source panel.','Show Line Numbers':'Toggle source line numbers.','Syntax Highlighting':'Toggle JSON syntax colours.','Word Wrap':'Wrap long lines in the source panels.','Load Model…':'Load a reusable JSON value from disk.','New from Model…':'Choose a loaded model and create an independent document.','Insert from Model…':'Insert a copy as an object property or array item.','Replace from Model…':'Replace the selected node with a model copy.','Save Selected as Model…':'Export the selected value to a JSON file.','Manage Models…':'Load or unload reusable JSON models; choose a model only when using it.','Zoom In':'Increase the interface and JSON font size.','Zoom Out':'Decrease the interface and JSON font size.','Reset Zoom':'Restore the default font size.'}.get(label,label)
+		return {'Show Original Value…':'Display the value captured at the start of this node’s editing session.','Restore Original Value':'Restore the original value or subtree; this is undoable.','Show Model Information…':'Show the model used to initialize this node.','Copy Model Path':'Copy the archived model path.','Show Model in File Explorer':'Open the model directory.','Clear Model Reference':'Clear the model reference for the selected subtree without changing JSON.','Show Model Column':'Toggle the session model indicator.','Show Model Path Column':'Toggle the archived model path.','Show Modified Column':'Toggle the manual modification indicator.','Show Valid Column':'Toggle the validation indicator.','Close':'Close the current JSON document without exiting the editor.','About JSON_editor_CLI':'Show package version, runtime and platform information.','Add property':'Add a named property to this object.','Add array item':'Append a value to this array.','Delete':'Remove the selected node after confirmation.','Save':'Write the current JSON document.','Reload':'Reload the document from disk.','Validate Document':'Validate all JSON values and update the Valid column.','Validate Selected Property':'Validate the selected subtree and update ancestor status.','Add child':'Insert a property or an array item.','Edit value / type':'Modify the selected node.','Copy text':'Copy formatted JSON text to the clipboard.','Add to Model Library…':'Archive the current saved and validated document.','Editor Settings…':'Configure the color theme, model library location and startup behavior.','Copy JSON Pointer':'Copy the unambiguous node path.','New…':'Create a new document.','Open…':'Open an existing JSON file.','Save As…':'Save to a different file.','Exit':'Close the editor after checking unsaved changes.','Rename':'Rename the selected object key.','Duplicate':'Create an independent copy of the selected node.','Move up':'Move the selected node before its sibling.','Move down':'Move the selected node after its sibling.','Undo':'Reverse the last document change.','Redo':'Restore the last undone change.','Expand all':'Expand every node.','Collapse all':'Collapse all child nodes.','Light theme':'Switch to the light appearance.','Dark theme':'Switch to the dark appearance.','Go to JSON Pointer…':'Navigate to a node by its JSON Pointer.','Show Type Column':'Show or hide JSON value types.','Show Value Column':'Show or hide value previews.','Show JSON Preview':'Show or hide the JSON source panel.','Show Line Numbers':'Toggle source line numbers.','Syntax Highlighting':'Toggle JSON syntax colours.','Word Wrap':'Wrap long lines in the source panels.','Load Model…':'Load a reusable JSON value from disk.','New from Model…':'Choose a loaded model and create an independent document.','Insert from Model…':'Insert a copy as an object property or array item.','Replace from Model…':'Replace the selected node with a model copy.','Save Selected as Model…':'Export the selected value to a JSON file.','Save Selected as Model and Add to Library…':'Export the selected value and archive an independent copy in the current Model Library.','Manage Models…':'Load or unload reusable JSON models; choose a model only when using it.','Zoom In':'Increase the interface and JSON font size.','Zoom Out':'Decrease the interface and JSON font size.','Reset Zoom':'Restore the default font size.'}.get(label,label)
 	def show_popup(self,items,x,y):
 		self.close_popup();w=tk.Frame(self.root,bg=self.p['menu'],highlightthickness=1,highlightbackground=self.p['border'],takefocus=True);self.popup=w;rows=[];content=w;canvas=None;
 		if len(items)*max(31,self.font_size+21)>self.root.winfo_height()-12:
@@ -479,7 +479,7 @@ class Editor:
 		v=self.doc.get(self.selected());items=[]
 		if isinstance(v,dict):items.append(('Add property',self.add))
 		elif isinstance(v,list):items.append(('Add array item',self.add))
-		return items+[('Edit value / type',self.edit),('Rename',self.rename),('Duplicate',self.duplicate),('Delete',self.delete),('Move up',lambda:self.move(-1)),('Move down',lambda:self.move(1)),None,('Insert from Model…',self.insert_model),('Replace from Model…',self.replace_model),('Save Selected as Model…',self.export_model),None,('Show Model Information…',self.show_model_info),('Copy Model Path',self.copy_model_path),('Show Model in File Explorer',self.show_model_location),('Clear Model Reference',self.clear_model_reference),None,('Show Original Value…',self.show_original),('Restore Original Value',self.restore_original),None,('Validate Selected Property',self.validate_selected),('Copy text',self.copy_node),('Copy JSON Pointer',self.copy_pointer)]
+		return items+[('Edit value / type',self.edit),('Rename',self.rename),('Duplicate',self.duplicate),('Delete',self.delete),('Move up',lambda:self.move(-1)),('Move down',lambda:self.move(1)),None,('Insert from Model…',self.insert_model),('Replace from Model…',self.replace_model),('Save Selected as Model…',self.export_model),('Save Selected as Model and Add to Library…',self.export_and_register_model),None,('Show Model Information…',self.show_model_info),('Copy Model Path',self.copy_model_path),('Show Model in File Explorer',self.show_model_location),('Clear Model Reference',self.clear_model_reference),None,('Show Original Value…',self.show_original),('Restore Original Value',self.restore_original),None,('Validate Selected Property',self.validate_selected),('Copy text',self.copy_node),('Copy JSON Pointer',self.copy_pointer)]
 	def show_original(self):
 		p=self.selected();w=tk.Toplevel(self.root);w.title('Original value — '+(p or '(root)'));w.geometry('720x440');w.minsize(360,200);w.transient(self.root);w.configure(bg=self.p['bg']);w.columnconfigure(0,weight=1);w.rowconfigure(1,weight=1)
 		ttk.Label(w,text='Original value captured during this editing session: '+(p or '(root)'),wraplength=680).grid(row=0,column=0,sticky='ew',padx=6,pady=6)
@@ -567,12 +567,13 @@ class Editor:
 	def allow_library_change(self,parent):
 		if self.settings['model_library']['auto_save']:return True
 		return messagebox.askyesno('Save library change','Apply this change and save the library registry?',parent=parent)
-	def import_model_file(self,file,parent,expected=None):
+	def import_model_file(self,file,parent,expected=None,protected_path=None,selected_export=False):
 		if self.library is None:raise ValueError(self.library_error or 'Model library unavailable.')
 		if not self.allow_library_change(parent):return None
 		p=Path(file).resolve();name=p.name;raw=p.read_bytes()
 		if expected is not None and encode(Document(strict_load(raw.decode('utf-8-sig'))).data)!=expected:raise ValueError('File changed externally. Reload before adding.')
 		while True:
+			if selected_export:self.library.check_selected_archive(name,protected_path)
 			try:return self.library.import_bytes(raw,name,source=p)
 			except FileExistsError:
 				ans=messagebox.askyesnocancel('Model already exists',f'{name} already exists.\nYes: replace archived copy.\nNo: import under a different name.\nCancel: skip.',parent=parent)
@@ -607,7 +608,7 @@ class Editor:
 			if self.import_model_file(p,self.root,expected=encode(self.doc.data)) is not None:self.refresh_models();self.status.set('Document added to Model Library')
 		except Exception as exc:messagebox.showerror('Add to Model Library failed',str(exc),parent=self.root)
 	def edit_settings(self):
-		w=tk.Toplevel(self.root);w.title('JSON_editor_CLI Settings');w.geometry('750x300');w.minsize(470,250);w.transient(self.root);w.configure(bg=self.p['bg']);w.columnconfigure(1,weight=1)
+		w=tk.Toplevel(self.root);w.title('JSON_editor_CLI Settings');w.geometry('750x350');w.minsize(470,300);w.transient(self.root);w.configure(bg=self.p['bg']);w.columnconfigure(1,weight=1)
 		lib=self.settings['model_library'];directory=tk.StringVar(value=lib['directory']);registry=tk.StringVar(value=lib['registry_file']);autoload=tk.BooleanVar(value=lib['auto_load']);autosave=tk.BooleanVar(value=lib['auto_save'])
 		for i,(label,var) in enumerate([('Model library directory',directory),('Registry filename',registry)]):
 			ttk.Label(w,text=label).grid(row=i,column=0,sticky='w',padx=6,pady=6);e=ttk.Entry(w,textvariable=var);e.grid(row=i,column=1,sticky='ew',padx=6,pady=6);Tooltip(e,label+' (relative to editor directory or absolute path).')
@@ -617,13 +618,20 @@ class Editor:
 		button(w,'Browse',browse,'Choose a model archive directory.').grid(row=0,column=2,padx=6)
 		ttk.Checkbutton(w,text='Automatically load models at startup',variable=autoload).grid(row=2,column=0,columnspan=3,sticky='w',padx=6,pady=6);ttk.Checkbutton(w,text='Automatically save library changes (otherwise ask before saving)',variable=autosave).grid(row=3,column=0,columnspan=3,sticky='w',padx=6,pady=6)
 		ttk.Label(w,text='Changing the directory selects a different library; it does not move files.',wraplength=650).grid(row=4,column=0,columnspan=3,sticky='w',padx=6,pady=6)
+		theme=tk.StringVar(value=self.theme.capitalize())
+		ttk.Label(w,text='Color theme').grid(row=5,column=0,sticky='w',padx=6,pady=6)
+		combo=ttk.Combobox(w,textvariable=theme,values=('Dark','Light'),state='readonly');combo.grid(row=5,column=1,sticky='ew',padx=6,pady=6);Tooltip(combo,'Choose the color theme. Apply saves it and updates the editor.')
 		def apply():
 			try:
-				v=load_settings();v['model_library']={'directory':directory.get(),'registry_file':registry.get(),'auto_load':autoload.get(),'auto_save':autosave.get()};save_settings(v);self.library_override=None;self.no_library=False;self.init_library();w.destroy()
+				v=load_settings();new_lib={'directory':directory.get(),'registry_file':registry.get(),'auto_load':autoload.get(),'auto_save':autosave.get()};changed=new_lib!=self.settings['model_library'];v['model_library']=new_lib;v['appearance']['theme']=theme.get().lower();save_settings(v)
+				if changed:self.library_override=None;self.no_library=False;self.init_library()
+				elif self.library is None:self.init_library()
+				else:self.settings=v
+				self.theme=v['appearance']['theme'];self.apply_theme();self.schedule_modified_cells();self.status.set('Editor settings saved' if self.library is not None else 'Model library error: '+str(self.library_error));w.destroy()
 			except Exception as exc:messagebox.showerror('Settings error',str(exc),parent=w)
 		def defaults():
-			v=DEFAULTS['model_library'];directory.set(v['directory']);registry.set(v['registry_file']);autoload.set(v['auto_load']);autosave.set(v['auto_save'])
-		bar=ttk.Frame(w);bar.grid(row=5,column=0,columnspan=3,sticky='ew',padx=6,pady=6);button(bar,'Restore Defaults',defaults).pack(side='left');button(bar,'Cancel',w.destroy).pack(side='right');button(bar,'Apply',apply,'Save settings and load the configured library.').pack(side='right');w.grab_set()
+			v=DEFAULTS['model_library'];directory.set(v['directory']);registry.set(v['registry_file']);autoload.set(v['auto_load']);autosave.set(v['auto_save']);theme.set(DEFAULTS['appearance']['theme'].capitalize())
+		bar=ttk.Frame(w);bar.grid(row=6,column=0,columnspan=3,sticky='ew',padx=6,pady=6);button(bar,'Restore Defaults',defaults).pack(side='left');button(bar,'Cancel',w.destroy).pack(side='right');button(bar,'Apply',apply,'Save settings, apply the theme and load a changed library configuration.').pack(side='right');w.grab_set()
 	def model_dialog(self,title,chooser=False):
 		"""Manage archived files or choose a validated copy for a single operation."""
 		w=tk.Toplevel(self.root);w.title(title);w.geometry('1000x580');w.minsize(580,340);w.configure(bg=self.p['bg']);w.transient(self.root);w.columnconfigure(0,weight=1);w.rowconfigure(1,weight=1);w.rowconfigure(3,weight=2)
@@ -753,6 +761,26 @@ class Editor:
 		if p:
 			try:self.doc.export_model(self.selected(),p);self.status.set(f'Model saved: {p}')
 			except Exception as exc:messagebox.showerror('Export failed',str(exc),parent=self.root)
+
+	def export_and_register_model(self):
+		"""Export the in-memory selection, then import it using the current library."""
+		if not self.document_open or self.readonly:return
+		if self.library is None:
+			messagebox.showerror('Model Library unavailable',(self.library_error or 'No library is available.')+'\nConfigure a valid library in Editor Settings or Manage Models.',parent=self.root);return
+		q=self.selected();expected=encode(self.doc.get(q))
+		p=filedialog.asksaveasfilename(parent=self.root,title='Save JSON model and add to library',defaultextension='.json',filetypes=[('JSON files','*.json'),('All files','*')])
+		if not p:return
+		try:
+			# The native save dialog confirms replacement of an existing export file.
+			out=self.library.export_selected(self.doc,q,p,replace=True)
+		except Exception as exc:messagebox.showerror('Export failed',str(exc),parent=self.root);return
+		try:
+			archived=self.import_model_file(out,self.root,expected=expected,protected_path=self.doc.path,selected_export=True)
+			if archived is None:self.status.set(f'Model saved: {out}; registration cancelled');return
+			self.refresh_models();self.status.set(f'Model saved and added to library: {archived.name}')
+		except Exception as exc:
+			self.status.set(f'Model saved: {out}; check library registration')
+			messagebox.showerror('Add to Model Library failed',f'Model exported to {out}.\n{exc}',parent=self.root)
 
 	def about(self):
 		import platform

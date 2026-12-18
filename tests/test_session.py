@@ -21,12 +21,40 @@ class SessionTests(unittest.TestCase):
 		d.insert_model('/devices','-',{'id':0,'items':[True,1]},model_path=model)
 		for p in ('/devices/0','/devices/0/id','/devices/0/items','/devices/0/items/1'):
 			self.assertEqual(d.model_path(p),str(model));self.assertFalse(d.modified(p))
-		self.assertFalse(d.modified('/devices'))
+		self.assertTrue(d.modified('/devices'))
 		d.replace('/devices/0/id',128);self.assertTrue(d.modified('/devices/0/id'));self.assertEqual(d.model_path('/devices/0/id'),str(model));self.assertFalse(d.modified('/devices/0'))
 		d.add('/devices/0','manual',1);self.assertIsNone(d.model_path('/devices/0/manual'));self.assertFalse(d.modified('/devices/0/manual'));self.assertTrue(d.modified('/devices/0'))
 		d.restore_original('/devices/0/id');self.assertEqual(d.get('/devices/0/id'),0);self.assertFalse(d.modified('/devices/0/id'))
 		d.restore_original('/devices/0');self.assertNotIn('manual',d.get('/devices/0'));self.assertFalse(d.modified('/devices/0'));self.assertEqual(d.model_path('/devices/0/items/0'),str(model))
 		d.undo();self.assertIn('manual',d.get('/devices/0'));self.assertTrue(d.modified('/devices/0'));d.redo();self.assertNotIn('manual',d.get('/devices/0'))
+
+	def test_model_insertion_structure_history(self):
+		model=Path('device.json').resolve()
+		for data,parent,name,child in [({'obj':{'old':1}},'/obj','new','/obj/new'),({'arr':[1]},'/arr','0','/arr/0'),({},'','new','/new'),([], '', '-', '/0')]:
+			with self.subTest(parent=parent,data=data):
+				d=Document(data);original=d.original_value(parent)
+				self.assertEqual(d.insert_model(parent,name,{'v':[True]},model_path=model),child)
+				self.assertTrue(d.modified(parent));self.assertTrue(d.dirty)
+				if parent:self.assertFalse(d.modified(''))
+				for suffix in ('','/v','/v/0'):
+					self.assertFalse(d.modified(child+suffix));self.assertEqual(d.model_path(child+suffix),str(model))
+				d.undo();self.assertFalse(d.modified(parent));self.assertEqual(d.get(parent),original)
+				d.redo();self.assertTrue(d.modified(parent));self.assertEqual(d.model_path(child),str(model))
+				d.restore_original(parent);self.assertFalse(d.modified(parent));self.assertEqual(d.get(parent),original)
+				d.undo();self.assertTrue(d.modified(parent));self.assertEqual(d.model_path(child),str(model))
+				d.redo();self.assertFalse(d.modified(parent))
+				d.insert_model(parent,name,{'v':[True]},model_path=model);d.delete(child);self.assertFalse(d.modified(parent))
+
+	def test_model_insertion_preserves_other_changes(self):
+		d=Document({'obj':{'x':1},'arr':[1]},model_path='base.json')
+		for parent,name,other,child in [('/obj','model','manual','/obj/model'),('/arr','-','-','/arr/2')]:
+			d.add(parent,other,2);d.insert_model(parent,name,{'v':3},model_path='new.json');d.delete(child)
+			self.assertTrue(d.modified(parent));self.assertFalse(d.modified(''))
+		with tempfile.TemporaryDirectory() as tmp:
+			d.insert_model('/obj','model',{'v':3},model_path='new.json')
+			p=Path(tmp)/'data.json';q=Path(tmp)/'copy.json';d.save(p);d.save(q)
+			self.assertTrue(d.modified('/obj'));self.assertFalse(d.modified('/obj/model'));self.assertFalse(d.dirty)
+			self.assertEqual(set(Path(tmp).iterdir()),{p,q});self.assertFalse(Document.load(q).modified('/obj'))
 
 	def test_array_paths_rename_duplicate_and_delete(self):
 		d=Document({'a/b~c':[]});base='/a~1b~0c';m=Path('a.json').resolve();n=Path('b.json').resolve()

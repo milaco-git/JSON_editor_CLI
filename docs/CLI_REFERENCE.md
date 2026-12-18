@@ -1,4 +1,4 @@
-# CLI reference — 1.0.0
+# CLI reference — 1.1.0 (development checkpoint)
 
 Run `python json_editor.py --help` for authoritative argument syntax. Each invocation accepts one primary operation; options select source, destination, model registry and behavior. Operations run headless automatically; `--no-gui` forces headless for open/new without an operation. Headless results use stdout; errors use stderr. Use `--force` to explicitly replace an existing new/output/export/model file, or confirm destructive model deletion/reset. Mutations of a document opened with `--file` save in place unless `--output FILE` is supplied. Parent output directory must already exist. Read-only mode blocks mutations. `--root-pointer` permits a placeholder instead of empty pointer for commands that accept root, such as get/set/print-node; useful with Windows PowerShell. Use RFC 6901 paths. For JSON arguments, `@FILE` reads the value from a UTF-8 JSON file, avoiding Windows shell quote issues. Use `--set-string POINTER TEXT` for literal strings.
 
@@ -36,6 +36,7 @@ Run `python json_editor.py --help` for authoritative argument syntax. Each invoc
 | `--insert-model` | PARENT NAME_OR_INDEX MODEL |
 | `--replace-model` | POINTER MODEL |
 | `--export-model` | POINTER FILE (exports selected value) |
+| `--export-and-register-model` | POINTER FILE (exports selected value and registers a physical copy) |
 
 `--get` prints raw value; `--print-node` and `--copy-node` include named property key and all descendants as valid JSON. `--validate-node` prints pointer-to-error map, null means valid. `--list-properties` lists pointers and types. `--search` prints matching pointers/types. Models can be file paths or `model:NAME` to use registered copies. Old `--template`, `--append-template`, `--insert-template`, `--replace-template`, `--export-template` aliases remain accepted.
 
@@ -88,4 +89,13 @@ $LASTEXITCODE
 | `--set-setting appearance.theme dark` | Persist dark (or light) theme; invalid value is rejected. |
 | `--theme light` | Temporary GUI launch override; does not change settings. |
 
-`--model-info` / `--list-models` use `import_path` instead of `source_path` when the import source is known. Legacy registry entries are migrated automatically. Session-only history and original-value restoration apply to an open document, not across separate CLI invocations. No metadata files are created. To change a saved value from CLI use the existing `--set` or `--set-string` commands.
+`--model-info` / `--list-models` use `import_path` instead of `source_path` when the import source is known. Legacy registry entries are migrated automatically. The shared core marks the direct container Modified during `--insert-model` and `--append-model`, with inserted nodes initially unmodified. The CLI saves JSON only; a subsequent `--session-info` invocation starts a fresh session. Session-only history and original-value restoration apply to an open document, not across separate CLI invocations. No metadata files are created. To change a saved value from CLI use the existing `--set` or `--set-string` commands.
+
+## Export and register in one invocation
+
+```powershell
+python json_editor.py --file config.json --export-and-register-model /build "build model.json"
+python json_editor.py --file config.json --model-library "E:/Test/models_library.json" --export-and-register-model /build "build model.json" --name build.json --force
+```
+
+The command writes the selected raw JSON value to a separate external file, then registers an independent physical copy. `--name` selects the archive filename; the default is the export filename. `--force` permits both export and archive replacement; without it, conflicts return 7. The source document, registry and settings cannot be used as export destinations; export directly in the archive directory is rejected, so archive writes use the registry service. The archive destination must not replace the open document or settings. `--root-pointer` works as for the original export. `--readonly` returns 9. Missing/unavailable library returns 8 before exporting; save I/O failure returns 6; invalid pointer returns 5; a later registration failure returns 8 (or 7 for a filename conflict), and the exported file remains. Stdout identifies successful export and registration separately; errors go to stderr. Explicit CLI library mutations commit immediately even when GUI auto_save is disabled. No GUI is initialized. Existing options and aliases remain unchanged.

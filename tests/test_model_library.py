@@ -10,7 +10,7 @@ from json_core import Document
 
 class LibraryTests(unittest.TestCase):
 	def setUp(self):
-		self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.registry=self.root/'models_lib'/'models_library.json';self.source=self.root/'device.json';self.source.write_bytes(b'{"a":[1,true,null]}\r\n');self.lib=ModelLibrary(self.registry)
+		self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name).resolve();self.registry=self.root/'models_lib'/'models_library.json';self.source=self.root/'device.json';self.source.write_bytes(b'{"a":[1,true,null]}\r\n');self.lib=ModelLibrary(self.registry)
 	def test_archive_restart_independence(self):
 		p=self.lib.import_file(self.source);self.assertEqual(p.read_bytes(),self.source.read_bytes());self.source.unlink();lib=ModelLibrary(self.registry);self.assertEqual(lib.read(p.name),{'a':[1,True,None]});self.assertEqual(lib.entries[0]['path'],p.name);self.assertEqual(lib.import_file(p),p)
 	def test_corrupt_registry_preserved(self):
