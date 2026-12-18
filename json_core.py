@@ -10,7 +10,7 @@ from pathlib import Path
 
 from json_session import EditingSession
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 NATIVE_TYPES = ('object', 'array', 'string', 'int', 'float', 'boolean', 'null')
 TYPES = NATIVE_TYPES
@@ -254,7 +254,8 @@ class Document:
 			seq=parts(parent)+(token,)
 			if records is not None:self.session.duplicate(seq,records)
 			else:self.session.seed(seq,value,model_path)
-			if model_path is None:self.session.manual_structure(parts(parent))
+			# Insertion changes the direct parent, regardless of the new node's origin.
+			self.session.manual_structure(parts(parent))
 			return pointer(seq)
 		return self._change(operation)
 

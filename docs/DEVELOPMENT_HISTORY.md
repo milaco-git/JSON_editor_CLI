@@ -16,3 +16,9 @@ V1.0.0: first baseline under the JSON_editor_CLI identity. Derived from the actu
 | V6 | Session provenance and original values, Modified, theme persistence; delivered for testing. Drag & Drop cancelled. |
 
 Historical release reports and the original requirements and decisions are preserved under `history/`. They are not evidence of current platform acceptance. Original source ZIP remains separate and unchanged. No previous release numbering is reused as current project history.
+
+V1.1.0 phase 1–2 (development checkpoint): implemented Editor Settings color theme and selected-model export-and-register, including CLI and regressions. Stable V1.0.0 remains unchanged. User-confirmed WiX_lab tests established MSI/Burn compilation, install/uninstall and simulated Python registry prerequisite detection on Windows; the production installer, executable interpreter checks, prerequisite installation and release workflows are not implemented here.
+
+V1.1.0 phase 1–2 revision 2: corrected cross-platform test path comparisons, synthetic key focus, modal scheduling and callback failure reporting after user-reported Windows regression failures. User confirmed manual GUI checks passed. Application source unchanged; user subsequently confirmed all 53 Windows tests passed.
+
+V1.1.0 phase 1–2 revision 3: approved 057–063 supersede the model-only insertion exception. Direct receiving containers are marked Modified by shared core insertion, new model nodes remain unmodified. Added GUI, CLI and Session coverage; Windows revision 3 validation pending.

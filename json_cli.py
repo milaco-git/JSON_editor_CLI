@@ -23,7 +23,7 @@ def parser_for_cli():
 	p.add_argument('--model-library','--template-library',dest='model_library',help='Override the library registry file path for this run.');p.add_argument('--no-model-library','--no-template-library',dest='no_model_library',action='store_true',help='Disable automatic library loading in GUI mode.')
 	ops=p.add_mutually_exclusive_group()
 	for name,help in [('validate','Validate JSON file.'),('format','Format JSON file.'),('get','Print node value.'),('delete','Delete node.'),('duplicate','Duplicate node.'),('move-up','Move node up.'),('move-down','Move node down.'),('get-type','Print native type.'),('validate-node','Validate subtree.'),('list-properties','List subtree pointers and types.'),('search','Find matching names, paths, types or values.'),('print-node','Print named node as valid JSON.'),('copy-node','Copy named node to clipboard.'),('copy-pointer','Copy JSON Pointer.'),('session-info','Show current invocation node reference, model and modified state.'),('register-model','Archive a JSON file in the library.'),('unregister-model','Remove registry entry only.'),('delete-model','Delete archived model (requires --force).'),('validate-model','Validate archived model.'),('model-info','Show archived model information.'),('get-setting','Read a setting by dotted key.')]:ops.add_argument('--'+name,help=help)
-	for name,n,help in [('set',2,'Replace node with JSON.'),('set-string',2,'Replace node with a literal string.'),('add',3,'Add to parent: POINTER NAME_OR_INDEX JSON.'),('add-root',2,'Add to root: NAME_OR_INDEX JSON.'),('rename',2,'Rename object property: POINTER NAME.'),('type',2,'Check native type: POINTER TYPE.'),('append-model',2,'Append to array: POINTER MODEL.'),('insert-model',3,'Insert: PARENT NAME_OR_INDEX MODEL.'),('replace-model',2,'Replace: POINTER MODEL.'),('export-model',2,'Export node value: POINTER FILE.'),('rename-model',2,'Rename archive: NAME NEW_NAME.'),('duplicate-model',2,'Duplicate archive: NAME NEW_NAME.'),('export-library-model',2,'Export archived model: NAME FILE.'),('set-setting',2,'Set a setting: KEY JSON_OR_STRING.')]:
+	for name,n,help in [('set',2,'Replace node with JSON.'),('set-string',2,'Replace node with a literal string.'),('add',3,'Add to parent: POINTER NAME_OR_INDEX JSON.'),('add-root',2,'Add to root: NAME_OR_INDEX JSON.'),('rename',2,'Rename object property: POINTER NAME.'),('type',2,'Check native type: POINTER TYPE.'),('append-model',2,'Append to array: POINTER MODEL.'),('insert-model',3,'Insert: PARENT NAME_OR_INDEX MODEL.'),('replace-model',2,'Replace: POINTER MODEL.'),('export-model',2,'Export node value: POINTER FILE.'),('export-and-register-model',2,'Export node value and archive a copy: POINTER FILE.'),('rename-model',2,'Rename archive: NAME NEW_NAME.'),('duplicate-model',2,'Duplicate archive: NAME NEW_NAME.'),('export-library-model',2,'Export archived model: NAME FILE.'),('set-setting',2,'Set a setting: KEY JSON_OR_STRING.')]:
 		aliases=['--'+name]+(['--'+name.replace('-model','-template')] if name in ('append-model','insert-model','replace-model','export-model') else []);ops.add_argument(*aliases,nargs=n,help=help)
 	for name,help in [('print','Print whole document.'),('copy-text','Copy whole document to clipboard.'),('list-models','List registered models as JSON.'),('validate-model-library','Validate all registered models.'),('reload-model-library','Reload registry and list status.'),('model-library-info','Print effective library directory and registry path.'),('show-settings','Print editor settings.'),('reset-settings','Restore settings defaults (requires --force).'),('add-to-model-library','Archive the current saved document.')]:ops.add_argument('--'+name,action='store_true',help=help)
 	p.add_argument('--name',help='Optional archive filename for import or property name for duplication.')
@@ -109,7 +109,7 @@ def main(argv=None):
 		source=model_source(a.model) if a.model else None
 		doc=Document.load(a.file) if a.file else Document(Document.load(source).data if source else default_value(a.root),path=a.new,model_path=source)
 		readops=('get','type','get_type','validate_node','list_properties','search','print_node','copy_node','copy_pointer','session_info')
-		writeops=('set','set_string','add','add_root','delete','rename','duplicate','move_up','move_down','append_model','insert_model','replace_model','export_model')
+		writeops=('set','set_string','add','add_root','delete','rename','duplicate','move_up','move_down','append_model','insert_model','replace_model','export_model','export_and_register_model')
 		operation=any(getattr(a,k) is not None for k in readops+writeops) or a.print or a.copy_text
 		if operation or a.no_gui or a.output:
 			if not (a.file or a.new):raise CliError(2,'Specify --file or --new.')
@@ -133,6 +133,18 @@ def main(argv=None):
 				q=ptr(a.session_info);doc.get(q);emit({'pointer':q,'model_path':doc.model_path(q),'modified':doc.modified(q),'original_value':doc.original_value(q)});return 0
 			if not operation and not a.new and not a.output:print('Valid JSON.');return 0
 			guard_write()
+			if a.export_and_register_model:
+				q,dest=a.export_and_register_model;l=lib()
+				try:out=l.export_selected(doc,ptr(q),dest,replace=a.force)
+				except FileExistsError:raise
+				except OSError as exc:raise CliError(6,str(exc)) from exc
+				print(f'Model saved: {out}')
+				try:
+					l.check_selected_archive(a.name or out.name,doc.path)
+					archived=l.import_file(out,a.name,replace=a.force)
+				except FileExistsError:raise
+				except (OSError,ValueError,TypeError,KeyError) as exc:raise CliError(8,f'Model exported; registration failed: {exc}') from exc
+				print(f'Model registered: {archived}');return 0
 			if a.export_model:
 				q,dest=a.export_model;protect(dest);doc.export_model(ptr(q),dest);print(f'Model saved: {dest}');return 0
 			if a.set:doc.replace(ptr(a.set[0]),read_json_arg(a.set[1]))

@@ -1,4 +1,4 @@
-# JSON_editor_CLI — V1.0.0
+# JSON_editor_CLI — V1.1.0 (development checkpoint)
 
 Generic JSON document editor, GUI and headless CLI. Python 3.10+ and Tkinter for GUI; no third-party Python packages. Independent of XF, VS Code and any IDE.
 
@@ -29,11 +29,11 @@ python json_editor.py --file tests/fixtures/settings.json --print-node /build
 - [CLI reference](docs/CLI_REFERENCE.md): all options, syntax and exit codes.
 - [Model library](docs/MODEL_LIBRARY.md): archive, configuration and safeguards.
 - [Architecture](docs/ARCHITECTURE.md): shared services and limitations.
-- [Validation V1](VALIDATION_V1.md): tests and platform limits.
+- [Validation V1.1 checkpoint](VALIDATION_V1.1.md): tests and platform limits.
 
 ## Editing session and appearance
 
-The main tree has **Model**, **Model Path** and **Modified** between Value and Valid. Model and Model Path identify the model used during this editing session; Modified is a red check when a value has been manually changed relative to its original value. These indicators and original values are RAM-only. Save / Save As preserve them while the document remains open; Open / Reload / Close discard them. No additional document files are created. View toggles each session column; node menus allow Show Original Value, Restore Original Value, Show Model Information, Copy Model Path, Show Model in File Explorer and Clear Model Reference. Restore and Clear Model Reference are undoable.
+The main tree has **Model**, **Model Path** and **Modified** between Value and Valid. Model and Model Path identify the model used during this editing session; Modified is a red check when a value or its direct container structure has changed relative to its original reference (including insertion from a model). These indicators and original values are RAM-only. Save / Save As preserve them while the document remains open; Open / Reload / Close discard them. No additional document files are created. View toggles each session column; node menus allow Show Original Value, Restore Original Value, Show Model Information, Copy Model Path, Show Model in File Explorer and Clear Model Reference. Restore and Clear Model Reference are undoable.
 
 Manage Models shows the effective absolute library directory and registry file and the original **Import Path** of each model. V5 registry entries using `source_path` are migrated to `import_path` with atomic replacement and the library lock. If the registry cannot be written, the migrated entries remain available in memory and a warning is reported. Bundled models without known provenance have no import path. The archived model itself is still independent of the import source.
 
@@ -46,3 +46,17 @@ V1.0.0 is the first baseline under the JSON_editor_CLI name, derived from the pr
 ## Project governance
 
 See [project context](docs/PROJECT_CONTEXT.md), [instructions](docs/PROJECT_INSTRUCTIONS.md), [requirements](docs/REQUIREMENTS.md), [design decisions](docs/DESIGN_DECISIONS.md), [coding rules](docs/CODING_RULES.md), [history](docs/DEVELOPMENT_HISTORY.md) and [next steps](docs/NEXT_DEVELOPMENT_STEPS.md). Historical records under `docs/history/` refer to the predecessor project, not current validation. The former examples directory has been removed; the regression JSON fixture is under `tests/fixtures/`.
+
+## V1.1.0 development checkpoint — editor features
+
+This package implements requirements JSON-CLI-V1.1-001–012 and test portability corrections 053–056. Revision 2 corrected test portability and passed all 53 tests on Windows according to the user. Revision 3 implements 057–063: inserting from a model marks the direct receiving container, while the inserted nodes start unmodified. It is not the final V1.1.0 release; Windows installers and GitHub Actions remain pending. The application version reports the target version 1.1.0. Keep the stable V1.0.0 tag unchanged.
+
+Settings → Editor Settings now includes a Color theme choice (Dark/Light). Apply persists the selection and updates View immediately; Cancel discards dialog changes. Restore Defaults stages Dark until Apply. A theme-only Apply preserves the currently loaded library and invocation override.
+
+Node Actions → Save Selected as Model and Add to Library exports the selected in-memory value to a separate file and registers a physical copy in the current library. No document save is required. The existing export-only operation is unchanged. Choose an export location outside the archive directory and application settings. A cancelled or failed registration leaves a successfully exported file available. For headless use:
+
+```powershell
+python json_editor.py --file tests/fixtures/settings.json --export-and-register-model /build "build_model.json"
+```
+
+This explicit operation writes to the configured library. Use a separate test library for experiments. Back up personal models and settings before applying the checkpoint to a working copy; do not overwrite them with the distributed defaults.

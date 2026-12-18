@@ -16,7 +16,7 @@ from json_cli import main, parser_for_cli
 
 class CliTests(unittest.TestCase):
 	def setUp(self):
-		self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name);self.registry=self.base/'library space'/'models_library.json';self.settings=self.base/'editor.json';self.file=self.base/'document é.json';self.file.write_text('{"a":{"nested":[1,true,null]},"items":[{"id":1},{"id":2}],"b":"text"}',encoding='utf-8');self.env={**os.environ,'JSON_EDITOR_SETTINGS':str(self.settings),'DISPLAY':'','PYTHONUTF8':'1'}
+		self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name).resolve();self.registry=self.base/'library space'/'models_library.json';self.settings=self.base/'editor.json';self.file=self.base/'document é.json';self.file.write_text('{"a":{"nested":[1,true,null]},"items":[{"id":1},{"id":2}],"b":"text"}',encoding='utf-8');self.env={**os.environ,'JSON_EDITOR_SETTINGS':str(self.settings),'DISPLAY':'','PYTHONUTF8':'1'}
 	def cli(self,*args,code=0):
 		# Exercise parser and dispatcher directly for exhaustive coverage; subprocess smoke tests below.
 		out=io.StringIO();err=io.StringIO();cwd=Path.cwd()
@@ -29,12 +29,26 @@ class CliTests(unittest.TestCase):
 		self.assertEqual(rc,code,(args,out.getvalue(),err.getvalue()));return out.getvalue()
 	def doc(self,*args,code=0):return self.cli('--file',self.file,*args,code=code)
 	def lib(self,*args,code=0):return self.cli('--model-library',self.registry,*args,code=code)
+	def test_model_insertion_session_before_save(self):
+		model=self.base/'insertion.json';model.write_text('{"v":3}')
+		original_save=Document.save
+		for args,parent,child in [(('--insert-model','/a','model',model),'/a','/a/model'),(('--append-model','/items',model),'/items','/items/2')]:
+			with self.subTest(parent=parent):
+				def check_save(doc,*a,**kw):
+					self.assertTrue(doc.modified(parent));self.assertFalse(doc.modified(''))
+					self.assertFalse(doc.modified(child));self.assertEqual(doc.model_path(child),str(model.resolve()))
+					return original_save(doc,*a,**kw)
+				with patch.object(Document,'save',autospec=True,side_effect=check_save) as save:
+					self.doc(*args);self.assertEqual(save.call_count,1)
+				self.assertEqual(Document.load(self.file).get(child),{'v':3})
+				self.assertFalse(json.loads(self.doc('--session-info',parent))['modified'])
+
 	def test_real_headless_process(self):
 		for args,expected in [(['--file',str(self.file),'--print'],0),(['--file',str(self.file),'--get','/missing'],5),(['--model-library',str(self.registry),'--register-model',str(self.file)],0),(['--model-library',str(self.registry),'--list-models'],0)]:
 			r=subprocess.run([sys.executable,str(ROOT/'json_editor.py'),*args],cwd=self.base,env=self.env,capture_output=True,text=True,encoding='utf-8',timeout=15);self.assertEqual(r.returncode,expected,r.stderr)
 		self.assertTrue((self.registry.parent/self.file.name).exists())
 	def test_info_and_creation(self):
-		self.assertIn('1.0.0',self.cli('--version'));self.assertIn('--append-model',self.cli('--help'));p=self.base/'new.json';self.cli('--new',p,'--root','array','--no-gui');self.assertEqual(Document.load(p).data,[]);self.cli('--new',p,'--no-gui',code=7);self.cli('--new',p,'--force','--no-gui');self.assertEqual(Document.load(p).data,{});self.doc('--no-gui');self.cli('--validate',p);self.cli('--format',p);out=self.base/'out.json';self.doc('--output',out);self.assertEqual(Document.load(out).data,Document.load(self.file).data)
+		self.assertIn('1.1.0',self.cli('--version'));self.assertIn('--append-model',self.cli('--help'));p=self.base/'new.json';self.cli('--new',p,'--root','array','--no-gui');self.assertEqual(Document.load(p).data,[]);self.cli('--new',p,'--no-gui',code=7);self.cli('--new',p,'--force','--no-gui');self.assertEqual(Document.load(p).data,{});self.doc('--no-gui');self.cli('--validate',p);self.cli('--format',p);out=self.base/'out.json';self.doc('--output',out);self.assertEqual(Document.load(out).data,Document.load(self.file).data)
 	def test_read_operations(self):
 		self.assertEqual(json.loads(self.doc('--print')),Document.load(self.file).data);self.assertEqual(json.loads(self.doc('--get','/a/nested/1')),True);self.assertEqual(self.doc('--get-type','/items').strip(),'array');self.assertEqual(self.doc('--type','/a','object').strip(),'object');self.assertEqual(json.loads(self.doc('--print-node','/a')),{'a':{'nested':[1,True,None]}});self.assertEqual(json.loads(self.doc('--print-node','/items/0')),{'id':1});self.assertEqual(json.loads(self.doc('--get','ignored','--root-pointer')),Document.load(self.file).data);self.assertIn('/a/nested/1',json.loads(self.doc('--validate-node','/a')));self.assertIn({'pointer':'/a/nested/1','type':'boolean'},json.loads(self.doc('--list-properties','/a')));self.assertIn({'pointer':'/b','type':'string'},json.loads(self.doc('--search','text')));self.doc('--readonly','--print')
 	def test_write_operations(self):
@@ -62,5 +76,24 @@ class CliTests(unittest.TestCase):
 		self.assertEqual(json.loads(self.lib('--model-library-info')),{'directory':str(self.registry.parent),'registry_file':str(self.registry)})
 		dest=self.base/'new.json';r=json.loads(self.lib('--new',dest,'--model','model:'+m.name,'--session-info','/a'));self.assertEqual(r['model_path'],str(self.registry.parent/m.name));self.assertEqual(r['original_value'],10);self.assertFalse(r['modified']);self.assertFalse(dest.exists())
 		self.lib('--new',dest,'--model','model:'+m.name,'--no-gui');r=json.loads(self.cli('--file',dest,'--session-info','/a'));self.assertIsNone(r['model_path']);self.assertEqual(r['original_value'],10)
+
+
+	def test_export_and_register_model(self):
+		old=self.file.read_bytes();out=self.base/'selected.json';archive=self.registry.parent/out.name
+		args=('--file',self.file,'--export-and-register-model','/a',out)
+		self.lib(*args);self.assertEqual(Document.load(out).data,{'nested':[1,True,None]});self.assertEqual(out.read_bytes(),archive.read_bytes());self.assertEqual(self.file.read_bytes(),old)
+		self.lib(*args,code=7);out.unlink();self.lib(*args,code=7);self.assertTrue(out.exists());self.lib(*args,'--force');self.lib(*args,'--readonly',code=9)
+		self.lib('--file',self.file,'--export-and-register-model','/a',self.registry,'--force',code=4)
+		self.lib('--file',self.file,'--export-and-register-model','/a',self.file,'--force',code=4);self.assertEqual(self.file.read_bytes(),old)
+		self.lib('--file',self.file,'--export-and-register-model','/a',self.base/'renamed.json','--name','second.json');self.assertTrue((self.registry.parent/'second.json').exists())
+		self.lib('--file',self.file,'--export-and-register-model','ignored',self.base/'root.json','--root-pointer');self.assertEqual(Document.load(self.base/'root.json').data,Document.load(self.file).data)
+
+	def test_export_and_register_failures(self):
+		out=self.base/'selected.json';self.registry.parent.mkdir();self.registry.write_text('broken');self.lib('--file',self.file,'--export-and-register-model','/a',out,code=8);self.assertFalse(out.exists())
+		self.registry.unlink();self.lib('--file',self.file,'--export-and-register-model','/a',self.base/'missing'/'out.json',code=6);self.assertFalse(self.registry.exists())
+		self.lib('--file',self.file,'--export-and-register-model','/missing',out,code=5);self.assertFalse(out.exists());self.assertFalse(self.registry.exists())
+		self.lib('--file',self.file,'--export-and-register-model','/a',out,'--name','../invalid.json',code=8);self.assertTrue(out.exists());self.assertFalse(self.registry.exists())
+		self.lib('--file',self.file,'--export-and-register-model','/a',self.settings,'--force',code=4);self.assertFalse(self.settings.exists())
+		out.unlink();env={**self.env,'DISPLAY':''};r=subprocess.run([sys.executable,str(ROOT/'json_editor.py'),'--file',str(self.file),'--model-library',str(self.registry),'--export-and-register-model','/items/0',str(out)],env=env,cwd=self.base,capture_output=True,text=True,encoding='utf-8',timeout=15);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(Document.load(out).data,{'id':1})
 
 if __name__=='__main__':unittest.main()

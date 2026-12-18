@@ -1,4 +1,4 @@
-# Requirements — JSON_editor_CLI V1.0.0
+# Requirements — JSON_editor_CLI V1.1.0 (development checkpoint)
 
 ## Inherited baseline requirements
 
@@ -34,4 +34,93 @@ The following requirements and proposals were accepted together for this release
 | JSON-CLI-V1-015 | Document personal library migration | Implemented |
 | JSON-CLI-V1-016 | Retain entry point and CLI command syntax | Implemented |
 
-No new subsequent-revision requirements have been approved.
+
+
+## V1.1.0 application checkpoint
+
+All 001–012 were formally approved by the user on 2026-12-18 and are implemented here, subject to validation limits.
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.1-001 | Dark/Light in Editor Settings | Implemented |
+| JSON-CLI-V1.1-002 | Persist selected theme | Implemented |
+| JSON-CLI-V1.1-003 | Synchronize View theme checks | Implemented |
+| JSON-CLI-V1.1-004 | Apply, Cancel and Restore Defaults | Implemented |
+| JSON-CLI-V1.1-005 | Save Selected as Model and Add to Library | Implemented |
+| JSON-CLI-V1.1-006 | Keep export-only action | Implemented |
+| JSON-CLI-V1.1-007 | Physical copy in current Model Library | Implemented |
+| JSON-CLI-V1.1-008 | Registry update and immediate availability | Implemented |
+| JSON-CLI-V1.1-009 | Conflicts, cancellation and errors | Implemented |
+| JSON-CLI-V1.1-010 | Preserve document and session | Implemented |
+| JSON-CLI-V1.1-011 | CLI --export-and-register-model | Implemented |
+| JSON-CLI-V1.1-012 | Documentation and regression tests | Implemented |
+
+## Subsequent work (not implemented in this checkpoint)
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.1-013 | installers/windows directory | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-014 | Windows setup wizard | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-015 | Automatic prerequisite checks | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-016 | Guided missing prerequisite installation | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-017 | WiX + Burn replaces PowerShell/WinForms primary installer proposal | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-018 | Per-user installation | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-019 | Custom installation directory | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-020 | Optional desktop shortcut | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-021 | Start menu shortcut | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-022 | Windows application registration | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-023 | GUI without console | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-024 | json_editor_cli command | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-025 | Separate application and user data | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-026 | Portable and installed modes | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-027 | Upgrade and repair | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-028 | Protect user data on upgrade | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-029 | Guided uninstall | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-030 | Optional user data retention | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-031 | Never uninstall Python automatically | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-032 | Windows install docs | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-033 | Installer tests and validation | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-034 | No permanent Execution Policy change | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-035 | No automatic JSON association | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-036 | Initial theme choice | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-037 | Native MSI | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-038 | Burn Setup EXE | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-039 | WiX installer sources | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-040 | Installer build script | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-041 | WiX build-only dependency | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-042 | Public GitHub repo | User-confirmed repository configuration; not modified here |
+| JSON-CLI-V1.1-043 | Git VCS | User-confirmed repository configuration; not modified here |
+| JSON-CLI-V1.1-044 | MIT license | User-confirmed repository configuration; not modified here |
+| JSON-CLI-V1.1-045 | gitignore | User-confirmed repository configuration; not modified here |
+| JSON-CLI-V1.1-046 | Changelog and tags | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-047 | GitHub Actions tests | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-048 | GitHub Actions Windows build | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-049 | GitHub Releases | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-050 | SHA-256 checksums | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-051 | Exclude personal data | Pending; implementation not part of this checkpoint |
+| JSON-CLI-V1.1-052 | Pinned build tool versions | Pending; implementation not part of this checkpoint |
+
+Installer proposals 013–041 accepted in conversation, with 017 superseding the PowerShell/Windows Forms primary installer. Public repo/MIT/SSH/main/tag configuration confirmed; detailed automation proposals 046–052 remain subject to review.
+
+## Approved corrective requirements (revision 2)
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.1-053 | Normalize paths in cross-platform tests | Implemented; Linux pass; Windows Rev2 pass (user-confirmed) |
+| JSON-CLI-V1.1-054 | Test popup keyboard focus and Escape reliably | Implemented in tests only; Linux pass; Windows Rev2 pass (user-confirmed) |
+| JSON-CLI-V1.1-055 | Synchronize modal Tkinter tests with actual dialog opening | Implemented; Linux pass; Windows Rev2 pass (user-confirmed) |
+| JSON-CLI-V1.1-056 | Fail GUI tests on Tkinter callback exceptions | Implemented; Linux pass; Windows Rev2 pass (user-confirmed) |
+
+## Approved structural modification requirements (revision 3)
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.1-057 | Mark direct receiving container Modified on model insertion | Implemented |
+| JSON-CLI-V1.1-058 | Apply to object, array and root | Implemented |
+| JSON-CLI-V1.1-059 | New model nodes start unmodified | Implemented |
+| JSON-CLI-V1.1-060 | Clear indicator when original structure is restored, preserving other changes | Implemented |
+| JSON-CLI-V1.1-061 | Coherent Undo/Redo and Restore Original Value | Implemented |
+| JSON-CLI-V1.1-062 | Shared GUI, CLI and Session semantics | Implemented |
+| JSON-CLI-V1.1-063 | Update documentation, design decisions and regression tests | Implemented |
+
+These approved requirements supersede the legacy exception for model-only insertion. Windows revision 3 validation remains pending.
