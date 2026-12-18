@@ -1,0 +1,50 @@
+{
+    "project": "Demo application",
+    "build": {
+        "mode": "debug",
+        "verbose": true,
+        "optimization": 0,
+        "ratio": 1.25,
+        "warnings": [
+            "Wall",
+            "Wextra"
+        ]
+    },
+    "paths": {
+        "compiler": "C:/Tools/bin/gcc.exe",
+        "includes": [
+            "include",
+            "${LIB_ROOT}/include"
+        ]
+    },
+    "defines": [
+        "DEBUG",
+        "APP_VERSION=1"
+    ],
+    "ports": [
+        1,
+        2,
+        3
+    ],
+    "extra": null,
+    "mixed": [
+        true,
+        42,
+        "text",
+        {
+            "nested": []
+        }
+    ],
+    "devices": [
+        {
+            "name": "Device A",
+            "address": 128,
+            "enabled": true
+        },
+        {
+            "name": "Device B",
+            "address": 256,
+            "enabled": false
+        }
+    ]
+}

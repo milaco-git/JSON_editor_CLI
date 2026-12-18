@@ -1,0 +1,65 @@
+# =============================================================================
+# JSON_editor_CLI - Git ignore rules
+# =============================================================================
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local IDE settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Windows generated files
+Thumbs.db
+Desktop.ini
+
+# macOS generated files
+.DS_Store
+
+# Temporary files and logs
+*.tmp
+*.bak
+*.log
+
+# Windows installer build artifacts
+installers/windows/output/
+installers/windows/build/
+installers/windows/obj/
+*.wixpdb
+*.wixobj
+*.wixlib
+*.msi
+
+# WiX extension cache
+.wix/
+
+# Release archives
+*.zip
+
+# Local environment settings
+.env
+.env.local
+
+# Personal data
+local/
+user_data/

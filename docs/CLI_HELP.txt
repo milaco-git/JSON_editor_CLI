@@ -1,0 +1,135 @@
+usage: json_editor.py [-h] [--version] [--file FILE | --new NEW]
+                      [--root {object,array,string,int,float,boolean,null}]
+                      [--model MODEL] [--readonly] [--theme {light,dark}]
+                      [--expand-all] [--select SELECT] [--no-gui] [--force]
+                      [--output OUTPUT] [--root-pointer]
+                      [--model-library MODEL_LIBRARY] [--no-model-library]
+                      [--validate VALIDATE | --format FORMAT | --get GET |
+                      --delete DELETE | --duplicate DUPLICATE |
+                      --move-up MOVE_UP | --move-down MOVE_DOWN |
+                      --get-type GET_TYPE | --validate-node VALIDATE_NODE |
+                      --list-properties LIST_PROPERTIES | --search SEARCH |
+                      --print-node PRINT_NODE | --copy-node COPY_NODE |
+                      --copy-pointer COPY_POINTER |
+                      --session-info SESSION_INFO |
+                      --register-model REGISTER_MODEL |
+                      --unregister-model UNREGISTER_MODEL |
+                      --delete-model DELETE_MODEL |
+                      --validate-model VALIDATE_MODEL |
+                      --model-info MODEL_INFO | --get-setting GET_SETTING |
+                      --set SET SET | --set-string SET_STRING SET_STRING |
+                      --add ADD ADD ADD | --add-root ADD_ROOT ADD_ROOT |
+                      --rename RENAME RENAME | --type TYPE TYPE |
+                      --append-model APPEND_MODEL APPEND_MODEL |
+                      --insert-model INSERT_MODEL INSERT_MODEL INSERT_MODEL |
+                      --replace-model REPLACE_MODEL REPLACE_MODEL |
+                      --export-model EXPORT_MODEL EXPORT_MODEL |
+                      --rename-model RENAME_MODEL RENAME_MODEL |
+                      --duplicate-model DUPLICATE_MODEL DUPLICATE_MODEL |
+                      --export-library-model EXPORT_LIBRARY_MODEL EXPORT_LIBRARY_MODEL |
+                      --set-setting SET_SETTING SET_SETTING | --print |
+                      --copy-text | --list-models | --validate-model-library |
+                      --reload-model-library | --model-library-info |
+                      --show-settings | --reset-settings |
+                      --add-to-model-library] [--name NAME]
+
+Command line interface for JSON_editor_CLI.
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --file FILE           Open an existing JSON file.
+  --new NEW             Create a new document at this path.
+  --root {object,array,string,int,float,boolean,null}
+  --model, --template MODEL
+                        Initialize from JSON file or registered model
+                        (model:NAME).
+  --readonly
+  --theme {light,dark}
+  --expand-all
+  --select SELECT       Select a JSON Pointer in the GUI.
+  --no-gui
+  --force               Explicitly allow replacement or destructive model
+                        deletion.
+  --output OUTPUT       Save document to another path.
+  --root-pointer        Use an empty root pointer instead of the supplied
+                        pointer.
+  --model-library, --template-library MODEL_LIBRARY
+                        Override the library registry file path for this run.
+  --no-model-library, --no-template-library
+                        Disable automatic library loading in GUI mode.
+  --validate VALIDATE   Validate JSON file.
+  --format FORMAT       Format JSON file.
+  --get GET             Print node value.
+  --delete DELETE       Delete node.
+  --duplicate DUPLICATE
+                        Duplicate node.
+  --move-up MOVE_UP     Move node up.
+  --move-down MOVE_DOWN
+                        Move node down.
+  --get-type GET_TYPE   Print native type.
+  --validate-node VALIDATE_NODE
+                        Validate subtree.
+  --list-properties LIST_PROPERTIES
+                        List subtree pointers and types.
+  --search SEARCH       Find matching names, paths, types or values.
+  --print-node PRINT_NODE
+                        Print named node as valid JSON.
+  --copy-node COPY_NODE
+                        Copy named node to clipboard.
+  --copy-pointer COPY_POINTER
+                        Copy JSON Pointer.
+  --session-info SESSION_INFO
+                        Show current invocation node reference, model and
+                        modified state.
+  --register-model REGISTER_MODEL
+                        Archive a JSON file in the library.
+  --unregister-model UNREGISTER_MODEL
+                        Remove registry entry only.
+  --delete-model DELETE_MODEL
+                        Delete archived model (requires --force).
+  --validate-model VALIDATE_MODEL
+                        Validate archived model.
+  --model-info MODEL_INFO
+                        Show archived model information.
+  --get-setting GET_SETTING
+                        Read a setting by dotted key.
+  --set SET SET         Replace node with JSON.
+  --set-string SET_STRING SET_STRING
+                        Replace node with a literal string.
+  --add ADD ADD ADD     Add to parent: POINTER NAME_OR_INDEX JSON.
+  --add-root ADD_ROOT ADD_ROOT
+                        Add to root: NAME_OR_INDEX JSON.
+  --rename RENAME RENAME
+                        Rename object property: POINTER NAME.
+  --type TYPE TYPE      Check native type: POINTER TYPE.
+  --append-model, --append-template APPEND_MODEL APPEND_MODEL
+                        Append to array: POINTER MODEL.
+  --insert-model, --insert-template INSERT_MODEL INSERT_MODEL INSERT_MODEL
+                        Insert: PARENT NAME_OR_INDEX MODEL.
+  --replace-model, --replace-template REPLACE_MODEL REPLACE_MODEL
+                        Replace: POINTER MODEL.
+  --export-model, --export-template EXPORT_MODEL EXPORT_MODEL
+                        Export node value: POINTER FILE.
+  --rename-model RENAME_MODEL RENAME_MODEL
+                        Rename archive: NAME NEW_NAME.
+  --duplicate-model DUPLICATE_MODEL DUPLICATE_MODEL
+                        Duplicate archive: NAME NEW_NAME.
+  --export-library-model EXPORT_LIBRARY_MODEL EXPORT_LIBRARY_MODEL
+                        Export archived model: NAME FILE.
+  --set-setting SET_SETTING SET_SETTING
+                        Set a setting: KEY JSON_OR_STRING.
+  --print               Print whole document.
+  --copy-text           Copy whole document to clipboard.
+  --list-models         List registered models as JSON.
+  --validate-model-library
+                        Validate all registered models.
+  --reload-model-library
+                        Reload registry and list status.
+  --model-library-info  Print effective library directory and registry path.
+  --show-settings       Print editor settings.
+  --reset-settings      Restore settings defaults (requires --force).
+  --add-to-model-library
+                        Archive the current saved document.
+  --name NAME           Optional archive filename for import or property name
+                        for duplication.

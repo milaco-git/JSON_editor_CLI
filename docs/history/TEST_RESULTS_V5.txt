@@ -1,0 +1,40 @@
+test_clipboard_dispatch (test_cli.CliTests.test_clipboard_dispatch) ... ok
+test_failure_codes_and_no_mutation (test_cli.CliTests.test_failure_codes_and_no_mutation) ... ok
+test_gui_dispatch_flags (test_cli.CliTests.test_gui_dispatch_flags) ... ok
+test_info_and_creation (test_cli.CliTests.test_info_and_creation) ... ok
+test_library_operations (test_cli.CliTests.test_library_operations) ... ok
+test_model_document_operations (test_cli.CliTests.test_model_document_operations) ... ok
+test_read_operations (test_cli.CliTests.test_read_operations) ... ok
+test_real_headless_process (test_cli.CliTests.test_real_headless_process) ... ok
+test_settings (test_cli.CliTests.test_settings) ... ok
+test_write_operations (test_cli.CliTests.test_write_operations) ... ok
+test_cli (test_core.CoreTests.test_cli) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_models (test_core.CoreTests.test_models) ... ok
+test_pointer_editing (test_core.CoreTests.test_pointer_editing) ... ok
+test_sidecar_ignored (test_core.CoreTests.test_sidecar_ignored) ... ok
+test_types_and_mixed_arrays (test_core.CoreTests.test_types_and_mixed_arrays) ... ok
+test_validation_report (test_core.CoreTests.test_validation_report) ... ok
+test_copy_controls (test_gui.GuiTests.test_copy_controls) ... ok
+test_editors (test_gui.GuiTests.test_editors) ... ok
+test_models (test_gui.GuiTests.test_models) ... ok
+test_mouse_file_actions (test_gui.GuiTests.test_mouse_file_actions) ... ok
+test_mouse_models_and_about (test_gui.GuiTests.test_mouse_models_and_about) ... ok
+test_mouse_node_actions (test_gui.GuiTests.test_mouse_node_actions) ... ok
+test_mutation (test_gui.GuiTests.test_mutation) ... ok
+test_no_models (test_gui.GuiTests.test_no_models) ... ok
+test_pointer_dialog_examples (test_gui.GuiTests.test_pointer_dialog_examples) ... ok
+test_saved_document_archive (test_gui.GuiTests.test_saved_document_archive) ... ok
+test_tree_theme_resize (test_gui.GuiTests.test_tree_theme_resize) ... ok
+test_validation_and_toolbar (test_gui.GuiTests.test_validation_and_toolbar) ... ok
+test_view_options_and_menu (test_gui.GuiTests.test_view_options_and_menu) ... ok
+test_archive_restart_independence (test_model_library.LibraryTests.test_archive_restart_independence) ... ok
+test_conflict_invalid_missing (test_model_library.LibraryTests.test_conflict_invalid_missing) ... ok
+test_corrupt_registry_preserved (test_model_library.LibraryTests.test_corrupt_registry_preserved) ... ok
+test_external_registry_conflict (test_model_library.LibraryTests.test_external_registry_conflict) ... ok
+test_import_and_delete_rollback (test_model_library.LibraryTests.test_import_and_delete_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 16.152s
+
+OK

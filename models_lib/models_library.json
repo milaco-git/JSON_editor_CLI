@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "models": [
+        {
+            "name": "device.json",
+            "path": "device.json"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+# Regole di sviluppo
+
+Preferenze utente: italiano per conversazione; inglese per GUI, tooltip, commenti e descrizioni tecniche del codice. Conservare il formato delle parti non modificate; per il nuovo codice preferenza tab larghezza 4, dove non rompe la coerenza sintattica del file Python esistente; non convertire indiscriminatamente l'indentazione. Definizioni e chiamate su singola riga quando ragionevole. Documentare moduli, API, invarianti, parametri e casi di errore. Nomi generici, niente prefisso `xf_` nel tool. Seguire le convenzioni effettive dei sorgenti V6. Il vincolo di header Doxygen dei moduli C/C++ XF non è un obbligo per questo progetto Python.
+
+Preferire standard library e Tkinter; mantenere CLI headless indipendente da Tkinter. Evitare duplicazione di logica fra GUI e CLI. Testare parsing, escaping JSON Pointer, array misti, errori I/O, output, path e quoting PowerShell, protezione dati, history e sessione. Testare menu con input reali ove disponibile. Non usare font distribuiti nel progetto; usare font installati con fallback. Documentare ogni comando nella guida CLI e nell'help.
+
+Git è il VCS preferito: proposta per il nuovo repo standalone, da concordare: baseline iniziale V6, tag v6.0.0, branch separati per nuove revisioni, commit mirati, test prima del merge. Non si presume un remote già esistente. Concordare licenza e repository prima della pubblicazione. Escludere cache, venv e preferenze locali; non ignorare indiscriminatamente ModelsLib se si vuole versionarla. Non includere modelli personali nello ZIP pubblico senza consenso.
+
+Durante revisione mantenere registro dei requisiti. Non modificare file finché non è richiesta una release. Ogni ZIP deve essere completo, includere esempi, README, test e report. Riportare esattamente verifiche effettuate, eventuali limiti o scelte non esplicitamente richieste. Nessuna promessa di lavori asincroni.

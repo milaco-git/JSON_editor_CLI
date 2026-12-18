@@ -1,0 +1,11 @@
+{
+    "appearance": {
+        "theme": "dark"
+    },
+    "model_library": {
+        "directory": "models_lib",
+        "registry_file": "models_library.json",
+        "auto_load": true,
+        "auto_save": true
+    }
+}
