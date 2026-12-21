@@ -22,3 +22,11 @@ V1.1.0 phase 1–2 (development checkpoint): implemented Editor Settings color t
 V1.1.0 phase 1–2 revision 2: corrected cross-platform test path comparisons, synthetic key focus, modal scheduling and callback failure reporting after user-reported Windows regression failures. User confirmed manual GUI checks passed. Application source unchanged; user subsequently confirmed all 53 Windows tests passed.
 
 V1.1.0 phase 1–2 revision 3: approved 057–063 supersede the model-only insertion exception. Direct receiving containers are marked Modified by shared core insertion, new model nodes remain unmodified. Added GUI, CLI and Session coverage; Windows revision 3 validation pending.
+
+## V1.2.0 phase 1
+
+User confirmed V1.1.0 Rev3 Windows regression and manual acceptance, main aligned, tags v1.0.0/v1.1.0 and new tracked develop/v1.2.0 branch. Rev3 archive was renamed Alpha without content changes. Phase 1 adds installed runtime paths, clean first-use seeds and Windows launcher sources; MSI and Burn pending.
+
+## V1.2.0 phase 2
+
+User reported Phase 1 functional checks successful on Windows. Phase 2 includes Product.wxs, UI.wxs, pinned build scripts, MIT RTF license, registry-bound launchers, initial-theme first-use support and five installer-source tests. Linux regression passed 68/68. Windows WiX build, native MSI behavior and Burn remain pending.

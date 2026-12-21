@@ -20,3 +20,7 @@ Archive and registry writes use atomic replacement individually. Library mutatio
 ## Export and register selection (V1.1 development)
 
 The new node action and `--export-and-register-model POINTER FILE` first export the current selected value and then register a separate physical copy in the effective library, using the existing import and lock/rollback machinery. GUI conflict handling and auto-save confirmation are reused. The registered copy records the export path as `import_path`, not the original open document. Export-only is unchanged. A failed or declined registration does not delete the exported file. Choose an export destination outside the archive directory to prevent bypassing the archive transaction. No session or document metadata is changed.
+
+## Deployment mode (V1.2.0)
+
+Portable relative library settings still resolve against the application root. Installed relative library settings resolve against the user data root `%LOCALAPPDATA%\JSON_editor_CLI`. The default installed archive is seeded from clean distribution resources only when its directory is absent; existing user directories and registries are never merged or replaced during initialization. Explicit `--model-library` overrides bypass seeding. See [Windows installer development](../installers/windows/README.md).

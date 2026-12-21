@@ -1,4 +1,4 @@
-# Design decisions — JSON_editor_CLI V1.1.0 (development checkpoint)
+# Design decisions — JSON_editor_CLI V1.2.0 phase 1
 
 All predecessor decisions remain binding unless explicitly superseded. V1.0.0 changed identity and distribution layout; the V1.1 development checkpoint extends appearance settings and model export without changing document semantics.
 
@@ -33,3 +33,11 @@ See [historical decisions](history/LEGACY_DESIGN_DECISIONS.md) for the original 
 ## V1.1 checkpoint decisions
 
 Color theme is edited through the existing `appearance.theme` setting, not a second preference. Theme-only Apply preserves the effective library. Export-and-register is intentionally a two-stage operation: an independent external export followed by the existing archive transaction. A successful export survives a subsequent registration failure or cancellation. Managed paths are protected; no new model reference is added to the edited node. GUI and CLI share archive/export safety checks. The agreed Windows installer technology is WiX 5.0.2 with Burn (build-only); installer integration and release automation are outside this checkpoint.
+
+## V1.2.0 phase 1 decisions
+
+Portable defaults and legacy GUI preference location are unchanged. Installed launchers explicitly select `JSON_EDITOR_MODE=installed`; `json_paths.py` centralizes mode and data paths. Installed settings, preferences and default library live under `%LOCALAPPDATA%\JSON_editor_CLI`; relative configured library paths are data-root-relative. Explicit CLI paths remain caller-relative. Clean seed resources are separate from the portable library. Seed only absent default settings and an absent default library directory, never merge/overwrite existing user data. No automatic migration. Installer-selected interpreter, user PATH, native shortcuts, prerequisite detection and upgrade/uninstall behavior require later installer phases.
+
+## V1.2.0 phase 2 MSI source decisions
+
+Use explicit allowlisted payload, per-user MSI scope, HKCU component key paths and fixed identities (one ProductCode per version, stable UpgradeCode). Standard native WiX dialogs plus a Python/theme options dialog and optional feature selection tree. The MSI searches standard Python.org registry locations, permits manual interpreter selection, verifies the interpreter and Tk before first install/major upgrade, and binds launchers to the selected interpreter. Repair/removal do not run the prerequisite probe. The installer stores only install path, interpreter and initial theme in its own HKCU registry key. The initial theme is applied only when default installed settings are absent and the application path matches. Never manage personal settings or models as MSI components. Cleanup removes only empty application directories (and empty Programs parent for ICE64); no recursive deletion. Optional user-data removal, missing-Python installation and Burn are deferred. Source implementation does not establish native build or behavior.

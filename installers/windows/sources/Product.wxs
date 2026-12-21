@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+	<Package Name="JSON_editor_CLI" Manufacturer="Mirco Lancioni" Version="1.2.0" ProductCode="4C559252-FFF1-5986-A49B-A355952A9809" UpgradeCode="81C9C6B3-91AF-56DB-B7CD-FB018E10D772" Scope="perUser" Language="1033" InstallerVersion="500">
+		<MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of JSON_editor_CLI is already installed." MigrateFeatures="yes" />
+		<MediaTemplate EmbedCab="yes" />
+		<Launch Condition="NOT ALLUSERS" Message="This package supports per-user installation only." />
+		<Property Id="ARPNOMODIFY" Value="1" />
+		<Property Id="PYTHONDIR" Secure="yes" />
+		<Property Id="INSTALLFOLDER" Secure="yes" />
+		<Property Id="INITIALTHEME" Secure="yes" />
+		<Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+		<WixVariable Id="WixUILicenseRtf" Value="$(var.SourceRoot)\installers\windows\resources\License.rtf" />
+		<Property Id="PREVIOUSINSTALLDIR" Secure="yes">
+			<RegistrySearch Id="SearchPREVIOUSINSTALLDIR" Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="InstallDir" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="SAVEDPYTHONDIR" Secure="yes">
+			<RegistrySearch Id="SearchSAVEDPYTHONDIR" Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="PythonDir" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="SAVEDTHEME" Secure="yes">
+			<RegistrySearch Id="SearchSAVEDTHEME" Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="InitialTheme" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY15HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY15HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.15\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY15HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY15HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.15\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY14HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY14HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.14\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY14HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY14HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.14\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY13HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY13HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.13\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY13HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY13HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.13\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY12HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY12HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.12\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY12HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY12HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.12\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY11HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY11HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.11\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY11HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY11HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.11\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY10HKCU" Secure="yes">
+			<RegistrySearch Id="SearchPY10HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.10\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<Property Id="PY10HKLM" Secure="yes">
+			<RegistrySearch Id="SearchPY10HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.10\InstallPath" Type="raw" Bitness="always64" />
+		</Property>
+		<CustomAction Id="RestoreInstallDir" Property="INSTALLFOLDER" Value="[PREVIOUSINSTALLDIR]" />
+		<CustomAction Id="DefaultTheme" Property="INITIALTHEME" Value="dark" />
+		<CustomAction Id="RestoreTheme" Property="INITIALTHEME" Value="[SAVEDTHEME]" />
+		<CustomAction Id="RestorePython" Property="PYTHONDIR" Value="[SAVEDPYTHONDIR]" />
+		<CustomAction Id="ChoosePY15HKCU" Property="PYTHONDIR" Value="[PY15HKCU]" />
+		<CustomAction Id="ChoosePY15HKLM" Property="PYTHONDIR" Value="[PY15HKLM]" />
+		<CustomAction Id="ChoosePY14HKCU" Property="PYTHONDIR" Value="[PY14HKCU]" />
+		<CustomAction Id="ChoosePY14HKLM" Property="PYTHONDIR" Value="[PY14HKLM]" />
+		<CustomAction Id="ChoosePY13HKCU" Property="PYTHONDIR" Value="[PY13HKCU]" />
+		<CustomAction Id="ChoosePY13HKLM" Property="PYTHONDIR" Value="[PY13HKLM]" />
+		<CustomAction Id="ChoosePY12HKCU" Property="PYTHONDIR" Value="[PY12HKCU]" />
+		<CustomAction Id="ChoosePY12HKLM" Property="PYTHONDIR" Value="[PY12HKLM]" />
+		<CustomAction Id="ChoosePY11HKCU" Property="PYTHONDIR" Value="[PY11HKCU]" />
+		<CustomAction Id="ChoosePY11HKLM" Property="PYTHONDIR" Value="[PY11HKLM]" />
+		<CustomAction Id="ChoosePY10HKCU" Property="PYTHONDIR" Value="[PY10HKCU]" />
+		<CustomAction Id="ChoosePY10HKLM" Property="PYTHONDIR" Value="[PY10HKLM]" />
+		<CustomAction Id="MissingPython" Error="Python 3.10 or newer with Tkinter is required. Install Python or specify its installation directory." />
+		<CustomAction Id="InvalidTheme" Error="INITIALTHEME must be dark or light." />
+		<CustomAction Id="MarkUpgrade" Property="ISUPGRADE" Value="yes" />
+		<CustomAction Id="MarkFresh" Property="ISUPGRADE" Value="no" />
+		<CustomAction Id="PreviousPath" Property="PREVIOUSARG" Value="[PREVIOUSINSTALLDIR]\." />
+		<CustomAction Id="NoPreviousPath" Property="PREVIOUSARG" Value="none" />
+		<CustomAction Id="PrepareRuntimeProbe" Property="WixQuietExecCmdLine" Value="&quot;[PYTHONDIR]\python.exe&quot; -I -c &quot;import os,sys,tkinter; from pathlib import Path; assert sys.version_info &gt;= (3,10), 'Python 3.10 or newer required'; assert Path(sys.executable).with_name('pythonw.exe').is_file(), 'pythonw.exe missing'; target,previous,upgrade = (sys.argv.pop(1),sys.argv.pop(1),sys.argv.pop(1)); target=Path(target).resolve(); assert os.environ.get('LOCALAPPDATA'), 'LOCALAPPDATA missing'; data=(Path(os.environ.get('LOCALAPPDATA'))/'JSON_editor_CLI').resolve(); assert not (target.is_relative_to(data) or data.is_relative_to(target)), 'Installation directory overlaps user data'; assert not target.exists() or (target.is_dir() and (not any(target.iterdir()) or (upgrade=='yes' and previous!='none' and target==Path(previous).resolve()))), 'Choose a new or empty installation directory'; window=tkinter.Tk(); window.withdraw(); window.destroy()&quot; &quot;[INSTALLFOLDER]\.&quot; &quot;[PREVIOUSARG]&quot; &quot;[ISUPGRADE]&quot;" />
+		<CustomAction Id="VerifyRuntime" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="immediate" Return="check" />
+		<InstallUISequence>
+			<Custom Action="RestoreInstallDir" After="AppSearch" Condition="NOT INSTALLFOLDER AND PREVIOUSINSTALLDIR" />
+			<Custom Action="RestoreTheme" After="RestoreInstallDir" Condition="NOT INITIALTHEME AND SAVEDTHEME" />
+			<Custom Action="DefaultTheme" After="RestoreTheme" Condition="NOT INITIALTHEME" />
+			<Custom Action="RestorePython" After="DefaultTheme" Condition="NOT PYTHONDIR AND SAVEDPYTHONDIR" />
+			<Custom Action="ChoosePY15HKCU" After="RestorePython" Condition="NOT PYTHONDIR AND PY15HKCU" />
+			<Custom Action="ChoosePY15HKLM" After="ChoosePY15HKCU" Condition="NOT PYTHONDIR AND PY15HKLM" />
+			<Custom Action="ChoosePY14HKCU" After="ChoosePY15HKLM" Condition="NOT PYTHONDIR AND PY14HKCU" />
+			<Custom Action="ChoosePY14HKLM" After="ChoosePY14HKCU" Condition="NOT PYTHONDIR AND PY14HKLM" />
+			<Custom Action="ChoosePY13HKCU" After="ChoosePY14HKLM" Condition="NOT PYTHONDIR AND PY13HKCU" />
+			<Custom Action="ChoosePY13HKLM" After="ChoosePY13HKCU" Condition="NOT PYTHONDIR AND PY13HKLM" />
+			<Custom Action="ChoosePY12HKCU" After="ChoosePY13HKLM" Condition="NOT PYTHONDIR AND PY12HKCU" />
+			<Custom Action="ChoosePY12HKLM" After="ChoosePY12HKCU" Condition="NOT PYTHONDIR AND PY12HKLM" />
+			<Custom Action="ChoosePY11HKCU" After="ChoosePY12HKLM" Condition="NOT PYTHONDIR AND PY11HKCU" />
+			<Custom Action="ChoosePY11HKLM" After="ChoosePY11HKCU" Condition="NOT PYTHONDIR AND PY11HKLM" />
+			<Custom Action="ChoosePY10HKCU" After="ChoosePY11HKLM" Condition="NOT PYTHONDIR AND PY10HKCU" />
+			<Custom Action="ChoosePY10HKLM" After="ChoosePY10HKCU" Condition="NOT PYTHONDIR AND PY10HKLM" />
+		</InstallUISequence>
+		<InstallExecuteSequence>
+			<Custom Action="RestoreInstallDir" After="AppSearch" Condition="NOT INSTALLFOLDER AND PREVIOUSINSTALLDIR" />
+			<Custom Action="RestoreTheme" After="RestoreInstallDir" Condition="NOT INITIALTHEME AND SAVEDTHEME" />
+			<Custom Action="DefaultTheme" After="RestoreTheme" Condition="NOT INITIALTHEME" />
+			<Custom Action="RestorePython" After="DefaultTheme" Condition="NOT PYTHONDIR AND SAVEDPYTHONDIR" />
+			<Custom Action="ChoosePY15HKCU" After="RestorePython" Condition="NOT PYTHONDIR AND PY15HKCU" />
+			<Custom Action="ChoosePY15HKLM" After="ChoosePY15HKCU" Condition="NOT PYTHONDIR AND PY15HKLM" />
+			<Custom Action="ChoosePY14HKCU" After="ChoosePY15HKLM" Condition="NOT PYTHONDIR AND PY14HKCU" />
+			<Custom Action="ChoosePY14HKLM" After="ChoosePY14HKCU" Condition="NOT PYTHONDIR AND PY14HKLM" />
+			<Custom Action="ChoosePY13HKCU" After="ChoosePY14HKLM" Condition="NOT PYTHONDIR AND PY13HKCU" />
+			<Custom Action="ChoosePY13HKLM" After="ChoosePY13HKCU" Condition="NOT PYTHONDIR AND PY13HKLM" />
+			<Custom Action="ChoosePY12HKCU" After="ChoosePY13HKLM" Condition="NOT PYTHONDIR AND PY12HKCU" />
+			<Custom Action="ChoosePY12HKLM" After="ChoosePY12HKCU" Condition="NOT PYTHONDIR AND PY12HKLM" />
+			<Custom Action="ChoosePY11HKCU" After="ChoosePY12HKLM" Condition="NOT PYTHONDIR AND PY11HKCU" />
+			<Custom Action="ChoosePY11HKLM" After="ChoosePY11HKCU" Condition="NOT PYTHONDIR AND PY11HKLM" />
+			<Custom Action="ChoosePY10HKCU" After="ChoosePY11HKLM" Condition="NOT PYTHONDIR AND PY10HKCU" />
+			<Custom Action="ChoosePY10HKLM" After="ChoosePY10HKCU" Condition="NOT PYTHONDIR AND PY10HKLM" />
+			<Custom Action="MissingPython" After="InstallValidate" Condition="NOT Installed AND NOT PYTHONDIR" />
+			<Custom Action="InvalidTheme" After="MissingPython" Condition="NOT Installed AND INITIALTHEME &lt;&gt; &quot;dark&quot; AND INITIALTHEME &lt;&gt; &quot;light&quot;" />
+			<Custom Action="MarkUpgrade" After="InvalidTheme" Condition="NOT Installed AND WIX_UPGRADE_DETECTED" />
+			<Custom Action="MarkFresh" After="MarkUpgrade" Condition="NOT Installed AND NOT WIX_UPGRADE_DETECTED" />
+			<Custom Action="PreviousPath" After="MarkFresh" Condition="NOT Installed AND PREVIOUSINSTALLDIR" />
+			<Custom Action="NoPreviousPath" After="PreviousPath" Condition="NOT Installed AND NOT PREVIOUSINSTALLDIR" />
+			<Custom Action="PrepareRuntimeProbe" After="NoPreviousPath" Condition="NOT Installed" />
+			<Custom Action="VerifyRuntime" After="PrepareRuntimeProbe" Condition="NOT Installed" />
+		</InstallExecuteSequence>
+		<StandardDirectory Id="LocalAppDataFolder">
+			<Directory Id="ProgramsLocal" Name="Programs">
+				<Directory Id="INSTALLFOLDER" Name="JSON_editor_CLI">
+					<Component Id="C6347841ceca01c46b1c7" Guid="5216DA32-2AA9-5FA4-8E6F-81B92608A08E" Bitness="always64">
+						<File Id="F6347841ceca01c46b1c7" Source="$(var.SourceRoot)\json_editor.py" Name="json_editor.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C6347841ceca01c46b1c7" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C87f73d8eabfc452a8240" Guid="CC6170E5-12A3-513B-9DA8-BA7E9C12034D" Bitness="always64">
+						<File Id="F87f73d8eabfc452a8240" Source="$(var.SourceRoot)\json_core.py" Name="json_core.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C87f73d8eabfc452a8240" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C972757d3e2370284c4ff" Guid="0F68E700-89B3-5004-B534-6AACC694E3A0" Bitness="always64">
+						<File Id="F972757d3e2370284c4ff" Source="$(var.SourceRoot)\json_cli.py" Name="json_cli.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C972757d3e2370284c4ff" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="Cd4d30ed2ff4fd6525968" Guid="8CE165FD-05D6-5A38-A926-5D25C2335801" Bitness="always64">
+						<File Id="Fd4d30ed2ff4fd6525968" Source="$(var.SourceRoot)\json_gui.py" Name="json_gui.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cd4d30ed2ff4fd6525968" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="Cf2ed70654eedaeb004df" Guid="37D16093-2691-5798-AE90-D35E21368238" Bitness="always64">
+						<File Id="Ff2ed70654eedaeb004df" Source="$(var.SourceRoot)\json_session.py" Name="json_session.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cf2ed70654eedaeb004df" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C7ba1d394212bf34c654b" Guid="F96C8F52-D471-5AD6-AD40-BBD051C6EED4" Bitness="always64">
+						<File Id="F7ba1d394212bf34c654b" Source="$(var.SourceRoot)\json_settings.py" Name="json_settings.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C7ba1d394212bf34c654b" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C93e7b01b72fa2f23802e" Guid="B4C44F76-D92C-53F4-A3BA-48A2EF1F706A" Bitness="always64">
+						<File Id="F93e7b01b72fa2f23802e" Source="$(var.SourceRoot)\json_paths.py" Name="json_paths.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C93e7b01b72fa2f23802e" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C3824cea847db3da5a91e" Guid="D2AF38CD-B16B-5FA3-91B6-22C61E10EB62" Bitness="always64">
+						<File Id="F3824cea847db3da5a91e" Source="$(var.SourceRoot)\json_model_library.py" Name="json_model_library.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C3824cea847db3da5a91e" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Component Id="C1f411f6ab0a0ed3e243b" Guid="2DC36AD4-70FA-5E9E-966C-E36C277E70CC" Bitness="always64">
+						<File Id="F1f411f6ab0a0ed3e243b" Source="$(var.SourceRoot)\json_clipboard.py" Name="json_clipboard.py" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C1f411f6ab0a0ed3e243b" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<Directory Id="D61773005fbae9b75948b" Name="launchers">
+						<Component Id="C58bc2d904fae43c8eaea" Guid="D924B982-3476-50E2-A214-CBBB6F6CB7C4" Bitness="always64">
+							<File Id="F58bc2d904fae43c8eaea" Source="$(var.SourceRoot)\launchers\json_editor_cli.cmd" Name="json_editor_cli.cmd" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C58bc2d904fae43c8eaea" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C2e41586150a333336e09" Guid="A6E78795-8BB3-5D30-87E1-5985F0EF9158" Bitness="always64">
+							<File Id="GuiLauncher" Source="$(var.SourceRoot)\launchers\json_editor_gui.pyw" Name="json_editor_gui.pyw" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C2e41586150a333336e09" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cleanup61773005fbae9b75" Guid="6D45271A-5E4F-58E5-B311-FBC96CD452B4" Bitness="always64">
+							<RemoveFolder Id="Cleanup61773005fbae9b75Folder" On="uninstall" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanup61773005fbae9b75" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="UserPath" Guid="532287AD-441B-576C-A6BF-1DD0A47C61CD" Bitness="always64">
+							<Environment Id="AddCliPath" Name="PATH" Value="[D61773005fbae9b75948b]" Part="last" Action="set" System="no" Permanent="no" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="UserPath" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+					</Directory>
+					<Directory Id="D04ce686a8565da3cfb36" Name="icons">
+						<Component Id="C30c70ade497d6b20913f" Guid="BF61A27A-94FC-57D4-A965-1C6FED437EDF" Bitness="always64">
+							<File Id="F30c70ade497d6b20913f" Source="$(var.SourceRoot)\icons\array.png" Name="array.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C30c70ade497d6b20913f" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C0c797b2e5d1db8592311" Guid="ADE86DD3-FF65-5B1C-83DA-57F33C392034" Bitness="always64">
+							<File Id="F0c797b2e5d1db8592311" Source="$(var.SourceRoot)\icons\close.png" Name="close.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C0c797b2e5d1db8592311" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C04c8578d0c5165db3999" Guid="789F7974-2909-5706-97D7-AEDE20754221" Bitness="always64">
+							<File Id="F04c8578d0c5165db3999" Source="$(var.SourceRoot)\icons\code.png" Name="code.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C04c8578d0c5165db3999" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cf13c2322965d7a1a1900" Guid="FCCCFF97-E552-5526-94A6-F238EC5E13B8" Bitness="always64">
+							<File Id="Ff13c2322965d7a1a1900" Source="$(var.SourceRoot)\icons\delete.png" Name="delete.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cf13c2322965d7a1a1900" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Ca9a176a194ea0cd8dbc4" Guid="D38053D3-C540-5AD6-8811-13C07DD1A7DB" Bitness="always64">
+							<File Id="Fa9a176a194ea0cd8dbc4" Source="$(var.SourceRoot)\icons\down.png" Name="down.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Ca9a176a194ea0cd8dbc4" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C5353bee9eca39db37397" Guid="D567EC00-3D08-52C2-911E-103EFAAD2E33" Bitness="always64">
+							<File Id="F5353bee9eca39db37397" Source="$(var.SourceRoot)\icons\duplicate.png" Name="duplicate.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C5353bee9eca39db37397" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cfddfc14a3a7417fe4340" Guid="0A0DB24F-3ABF-557C-86BB-180637511DAD" Bitness="always64">
+							<File Id="Ffddfc14a3a7417fe4340" Source="$(var.SourceRoot)\icons\edit.png" Name="edit.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cfddfc14a3a7417fe4340" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cadb05d34e7405a3e3320" Guid="6458D147-1454-5458-897B-9D3F035586BE" Bitness="always64">
+							<File Id="Fadb05d34e7405a3e3320" Source="$(var.SourceRoot)\icons\exit.png" Name="exit.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cadb05d34e7405a3e3320" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C1e6824353beb89fc69bc" Guid="65A2FFD3-4063-596E-8360-3D84F531BC25" Bitness="always64">
+							<File Id="F1e6824353beb89fc69bc" Source="$(var.SourceRoot)\icons\folder.png" Name="folder.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C1e6824353beb89fc69bc" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cb579daa507ceaabc294a" Guid="8B88DCDB-AA26-577A-B0B9-64D17F126473" Bitness="always64">
+							<File Id="Fb579daa507ceaabc294a" Source="$(var.SourceRoot)\icons\info.png" Name="info.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cb579daa507ceaabc294a" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cbbef99468f9baa8597a3" Guid="D02A2D4E-44FC-5F59-8233-06C826D49D87" Bitness="always64">
+							<File Id="Fbbef99468f9baa8597a3" Source="$(var.SourceRoot)\icons\model.png" Name="model.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cbbef99468f9baa8597a3" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C04643d8fc9cf8d3cc314" Guid="689EDF70-4401-5B98-B6AE-753C799313EE" Bitness="always64">
+							<File Id="F04643d8fc9cf8d3cc314" Source="$(var.SourceRoot)\icons\moon.png" Name="moon.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C04643d8fc9cf8d3cc314" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Ca44ac1633c34d742e289" Guid="A4E0DE4E-D0FC-5047-88B5-9D5FD2F8F236" Bitness="always64">
+							<File Id="Fa44ac1633c34d742e289" Source="$(var.SourceRoot)\icons\new.png" Name="new.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Ca44ac1633c34d742e289" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C6088f36b12f4ad7b793e" Guid="31BB3519-9D7D-546F-8B9E-2E90D98391D0" Bitness="always64">
+							<File Id="F6088f36b12f4ad7b793e" Source="$(var.SourceRoot)\icons\object.png" Name="object.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C6088f36b12f4ad7b793e" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C043b715da37e268c42ef" Guid="124D0725-BE01-5FFE-8648-0639C2A4E3C6" Bitness="always64">
+							<File Id="F043b715da37e268c42ef" Source="$(var.SourceRoot)\icons\open.png" Name="open.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C043b715da37e268c42ef" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C14840bd5658f1da63709" Guid="BC82C0B9-D37A-5EAB-A068-A4A3405F53AE" Bitness="always64">
+							<File Id="F14840bd5658f1da63709" Source="$(var.SourceRoot)\icons\redo.png" Name="redo.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C14840bd5658f1da63709" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Ceb8af71a5fe0ffadffc0" Guid="C54299EE-6612-5962-A08A-988515E06A57" Bitness="always64">
+							<File Id="Feb8af71a5fe0ffadffc0" Source="$(var.SourceRoot)\icons\reload.png" Name="reload.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Ceb8af71a5fe0ffadffc0" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C0eebbf422a0cdfe9ff54" Guid="610A574D-CE64-555B-9C07-5890B17C1F07" Bitness="always64">
+							<File Id="F0eebbf422a0cdfe9ff54" Source="$(var.SourceRoot)\icons\replace.png" Name="replace.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C0eebbf422a0cdfe9ff54" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C9757c7667399e29c1e95" Guid="3CCED1C5-C8F8-54AB-ABAC-8CE26A309620" Bitness="always64">
+							<File Id="F9757c7667399e29c1e95" Source="$(var.SourceRoot)\icons\save.png" Name="save.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C9757c7667399e29c1e95" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cbc13ff803039dfef80b3" Guid="6592293F-A4F2-58FE-AF15-DF1B9B28D7CB" Bitness="always64">
+							<File Id="Fbc13ff803039dfef80b3" Source="$(var.SourceRoot)\icons\save_as.png" Name="save_as.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cbc13ff803039dfef80b3" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C5f63289dbe0dae5c0e17" Guid="2D9769B8-4777-5EDF-B115-289C0D9110DE" Bitness="always64">
+							<File Id="F5f63289dbe0dae5c0e17" Source="$(var.SourceRoot)\icons\scalar.png" Name="scalar.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C5f63289dbe0dae5c0e17" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Ceec9d8b2bd71347bdb9d" Guid="CF3EC64B-A12F-5588-AD25-4BC8F69AC9CD" Bitness="always64">
+							<File Id="Feec9d8b2bd71347bdb9d" Source="$(var.SourceRoot)\icons\search.png" Name="search.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Ceec9d8b2bd71347bdb9d" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C702d4742365bda8c59b8" Guid="2BE6B421-F719-598F-BD25-11DCA100CCF5" Bitness="always64">
+							<File Id="F702d4742365bda8c59b8" Source="$(var.SourceRoot)\icons\settings.png" Name="settings.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C702d4742365bda8c59b8" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Ca41e16b22e512d0fcdf1" Guid="FAD161E8-406B-52AC-A486-AFD381FDEF11" Bitness="always64">
+							<File Id="Fa41e16b22e512d0fcdf1" Source="$(var.SourceRoot)\icons\sun.png" Name="sun.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Ca41e16b22e512d0fcdf1" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cce0fef26470ac241d10b" Guid="2045AB1A-CA05-5754-9EDF-91743CC3BEBE" Bitness="always64">
+							<File Id="Fce0fef26470ac241d10b" Source="$(var.SourceRoot)\icons\undo.png" Name="undo.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cce0fef26470ac241d10b" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C8c746cab501bd5d6ca4f" Guid="8F1D1BC0-406B-575B-8B9E-0D076E4328E8" Bitness="always64">
+							<File Id="F8c746cab501bd5d6ca4f" Source="$(var.SourceRoot)\icons\up.png" Name="up.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C8c746cab501bd5d6ca4f" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C0c7b2f8b38dc8deca1cd" Guid="BE392994-380F-5432-B35C-A66C6D612E53" Bitness="always64">
+							<File Id="F0c7b2f8b38dc8deca1cd" Source="$(var.SourceRoot)\icons\validate.png" Name="validate.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C0c7b2f8b38dc8deca1cd" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C808b856d4cb609890bdb" Guid="718C1959-43D6-5558-9557-259D2CC672FE" Bitness="always64">
+							<File Id="F808b856d4cb609890bdb" Source="$(var.SourceRoot)\icons\view.png" Name="view.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C808b856d4cb609890bdb" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cf7b0ee0c8ae6b307e73d" Guid="E010F649-1409-5FB5-B3CE-9768418A1C8B" Bitness="always64">
+							<File Id="Ff7b0ee0c8ae6b307e73d" Source="$(var.SourceRoot)\icons\wrap.png" Name="wrap.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cf7b0ee0c8ae6b307e73d" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C93dc3a8277034a1deadc" Guid="AF6BF991-C89D-50CF-883E-436FCF539720" Bitness="always64">
+							<File Id="F93dc3a8277034a1deadc" Source="$(var.SourceRoot)\icons\zoom_in.png" Name="zoom_in.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C93dc3a8277034a1deadc" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="C1d02ab7f6bc32e2fcbac" Guid="A1AE05AE-1AE8-5C1B-827D-A44AB1A8D097" Bitness="always64">
+							<File Id="F1d02ab7f6bc32e2fcbac" Source="$(var.SourceRoot)\icons\zoom_out.png" Name="zoom_out.png" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C1d02ab7f6bc32e2fcbac" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+						<Component Id="Cleanup04ce686a8565da3c" Guid="3C305AFB-46CD-5EC2-96A8-5510E8EA67F8" Bitness="always64">
+							<RemoveFolder Id="Cleanup04ce686a8565da3cFolder" On="uninstall" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanup04ce686a8565da3c" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+					</Directory>
+					<Directory Id="Dfb4bd3549dfb2e1b045c" Name="installers">
+						<Directory Id="Deb1ef159c55642eb8ca8" Name="windows">
+							<Directory Id="D63ac8a0d31c3070d201b" Name="resources">
+								<Directory Id="D1a2294aaf26a60297c09" Name="defaults">
+									<Component Id="C8553e477f330bc9decc4" Guid="BB56121B-45BF-5E00-B881-FB22C4AE2386" Bitness="always64">
+										<File Id="F8553e477f330bc9decc4" Source="$(var.SourceRoot)\installers\windows\resources\defaults\json_editor_settings.json" Name="json_editor_settings.json" />
+										<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C8553e477f330bc9decc4" Type="integer" Value="1" KeyPath="yes" />
+									</Component>
+									<Directory Id="Ddbf90c79edc06ac2b449" Name="models_lib">
+										<Component Id="C9bdffb66121d6a4a59db" Guid="08C900F5-0577-5923-933C-AE232A6E3310" Bitness="always64">
+											<File Id="F9bdffb66121d6a4a59db" Source="$(var.SourceRoot)\installers\windows\resources\defaults\models_lib\device.json" Name="device.json" />
+											<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C9bdffb66121d6a4a59db" Type="integer" Value="1" KeyPath="yes" />
+										</Component>
+										<Component Id="C4dc008df07421a8f0da7" Guid="9540CB8D-151E-54C5-9AAF-9751679349BC" Bitness="always64">
+											<File Id="F4dc008df07421a8f0da7" Source="$(var.SourceRoot)\installers\windows\resources\defaults\models_lib\models_library.json" Name="models_library.json" />
+											<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C4dc008df07421a8f0da7" Type="integer" Value="1" KeyPath="yes" />
+										</Component>
+										<Component Id="Cleanupdbf90c79edc06ac2" Guid="4CE4BB5B-D50D-5368-B022-03712040FD8E" Bitness="always64">
+											<RemoveFolder Id="Cleanupdbf90c79edc06ac2Folder" On="uninstall" />
+											<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanupdbf90c79edc06ac2" Type="integer" Value="1" KeyPath="yes" />
+										</Component>
+									</Directory>
+									<Component Id="Cleanup1a2294aaf26a6029" Guid="666EBEBB-C108-5F8A-9E62-8639AC4AC2A8" Bitness="always64">
+										<RemoveFolder Id="Cleanup1a2294aaf26a6029Folder" On="uninstall" />
+										<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanup1a2294aaf26a6029" Type="integer" Value="1" KeyPath="yes" />
+									</Component>
+								</Directory>
+								<Component Id="C8bc37a9d5b377aaa3b60" Guid="93AB1BE1-57D1-5742-8888-1030AC587B36" Bitness="always64">
+									<File Id="F8bc37a9d5b377aaa3b60" Source="$(var.SourceRoot)\installers\windows\resources\License.rtf" Name="License.rtf" />
+									<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="C8bc37a9d5b377aaa3b60" Type="integer" Value="1" KeyPath="yes" />
+								</Component>
+								<Component Id="Cleanup63ac8a0d31c3070d" Guid="D8C34CCC-2997-5682-98D7-1B9054D9D6A9" Bitness="always64">
+									<RemoveFolder Id="Cleanup63ac8a0d31c3070dFolder" On="uninstall" />
+									<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanup63ac8a0d31c3070d" Type="integer" Value="1" KeyPath="yes" />
+								</Component>
+							</Directory>
+							<Component Id="Cleanupeb1ef159c55642eb" Guid="CF4EA03B-2ABE-5224-9A86-B6036EFD777C" Bitness="always64">
+								<RemoveFolder Id="Cleanupeb1ef159c55642ebFolder" On="uninstall" />
+								<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanupeb1ef159c55642eb" Type="integer" Value="1" KeyPath="yes" />
+							</Component>
+						</Directory>
+						<Component Id="Cleanupfb4bd3549dfb2e1b" Guid="FF94732B-0A3A-5E7E-AAD4-A9B3CE0DF80A" Bitness="always64">
+							<RemoveFolder Id="Cleanupfb4bd3549dfb2e1bFolder" On="uninstall" />
+							<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanupfb4bd3549dfb2e1b" Type="integer" Value="1" KeyPath="yes" />
+						</Component>
+					</Directory>
+					<Component Id="Cleanupe3b0c44298fc1c14" Guid="B2E5A39F-4F70-59CA-85FC-9DE6CEB1F863" Bitness="always64">
+						<RemoveFolder Id="Cleanupe3b0c44298fc1c14Folder" On="uninstall" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="Cleanupe3b0c44298fc1c14" Type="integer" Value="1" KeyPath="yes" />
+					</Component>
+					<!-- Installer-owned registry settings are separate from application user data. -->
+					<Component Id="InstallerRegistration" Guid="20BBC5C1-6A1D-59CD-9C23-303FC066E412" Bitness="always64">
+						<RemoveFolder Id="RemoveEmptyProgramsLocal" Directory="ProgramsLocal" On="uninstall" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="PythonDir" Type="string" Value="[PYTHONDIR]" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="PythonExe" Type="string" Value="[PYTHONDIR]\python.exe" />
+						<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer" Name="InitialTheme" Type="string" Value="[INITIALTHEME]" />
+					</Component>
+				</Directory>
+			</Directory>
+		</StandardDirectory>
+		<StandardDirectory Id="ProgramMenuFolder">
+			<Directory Id="EditorMenu" Name="JSON_editor_CLI">
+				<Component Id="StartMenuShortcut" Guid="39855342-2FB5-5ADC-99E8-64F9333572AB" Bitness="always64">
+					<Shortcut Id="StartMenuShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[#GuiLauncher]&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
+					<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+					<RemoveFolder Id="RemoveEditorMenu" On="uninstall" />
+				</Component>
+			</Directory>
+		</StandardDirectory>
+		<StandardDirectory Id="DesktopFolder">
+			<Component Id="DesktopShortcut" Guid="4218A21C-5112-5C53-B2E7-C1DF2030C51A" Bitness="always64">
+				<Shortcut Id="DesktopShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[#GuiLauncher]&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
+				<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+			</Component>
+		</StandardDirectory>
+		<Feature Id="MainFeature" Title="JSON_editor_CLI" Description="Editor, required files and Start Menu shortcut" Level="1" AllowAdvertise="no" AllowAbsent="no" Display="expand">
+			<ComponentRef Id="C6347841ceca01c46b1c7" />
+			<ComponentRef Id="C87f73d8eabfc452a8240" />
+			<ComponentRef Id="C972757d3e2370284c4ff" />
+			<ComponentRef Id="Cd4d30ed2ff4fd6525968" />
+			<ComponentRef Id="Cf2ed70654eedaeb004df" />
+			<ComponentRef Id="C7ba1d394212bf34c654b" />
+			<ComponentRef Id="C93e7b01b72fa2f23802e" />
+			<ComponentRef Id="C3824cea847db3da5a91e" />
+			<ComponentRef Id="C1f411f6ab0a0ed3e243b" />
+			<ComponentRef Id="C58bc2d904fae43c8eaea" />
+			<ComponentRef Id="C2e41586150a333336e09" />
+			<ComponentRef Id="C30c70ade497d6b20913f" />
+			<ComponentRef Id="C0c797b2e5d1db8592311" />
+			<ComponentRef Id="C04c8578d0c5165db3999" />
+			<ComponentRef Id="Cf13c2322965d7a1a1900" />
+			<ComponentRef Id="Ca9a176a194ea0cd8dbc4" />
+			<ComponentRef Id="C5353bee9eca39db37397" />
+			<ComponentRef Id="Cfddfc14a3a7417fe4340" />
+			<ComponentRef Id="Cadb05d34e7405a3e3320" />
+			<ComponentRef Id="C1e6824353beb89fc69bc" />
+			<ComponentRef Id="Cb579daa507ceaabc294a" />
+			<ComponentRef Id="Cbbef99468f9baa8597a3" />
+			<ComponentRef Id="C04643d8fc9cf8d3cc314" />
+			<ComponentRef Id="Ca44ac1633c34d742e289" />
+			<ComponentRef Id="C6088f36b12f4ad7b793e" />
+			<ComponentRef Id="C043b715da37e268c42ef" />
+			<ComponentRef Id="C14840bd5658f1da63709" />
+			<ComponentRef Id="Ceb8af71a5fe0ffadffc0" />
+			<ComponentRef Id="C0eebbf422a0cdfe9ff54" />
+			<ComponentRef Id="C9757c7667399e29c1e95" />
+			<ComponentRef Id="Cbc13ff803039dfef80b3" />
+			<ComponentRef Id="C5f63289dbe0dae5c0e17" />
+			<ComponentRef Id="Ceec9d8b2bd71347bdb9d" />
+			<ComponentRef Id="C702d4742365bda8c59b8" />
+			<ComponentRef Id="Ca41e16b22e512d0fcdf1" />
+			<ComponentRef Id="Cce0fef26470ac241d10b" />
+			<ComponentRef Id="C8c746cab501bd5d6ca4f" />
+			<ComponentRef Id="C0c7b2f8b38dc8deca1cd" />
+			<ComponentRef Id="C808b856d4cb609890bdb" />
+			<ComponentRef Id="Cf7b0ee0c8ae6b307e73d" />
+			<ComponentRef Id="C93dc3a8277034a1deadc" />
+			<ComponentRef Id="C1d02ab7f6bc32e2fcbac" />
+			<ComponentRef Id="C8553e477f330bc9decc4" />
+			<ComponentRef Id="C9bdffb66121d6a4a59db" />
+			<ComponentRef Id="C4dc008df07421a8f0da7" />
+			<ComponentRef Id="C8bc37a9d5b377aaa3b60" />
+			<ComponentRef Id="Cleanupe3b0c44298fc1c14" />
+			<ComponentRef Id="Cleanup61773005fbae9b75" />
+			<ComponentRef Id="Cleanup04ce686a8565da3c" />
+			<ComponentRef Id="Cleanupfb4bd3549dfb2e1b" />
+			<ComponentRef Id="Cleanupeb1ef159c55642eb" />
+			<ComponentRef Id="Cleanup63ac8a0d31c3070d" />
+			<ComponentRef Id="Cleanup1a2294aaf26a6029" />
+			<ComponentRef Id="Cleanupdbf90c79edc06ac2" />
+			<ComponentRef Id="InstallerRegistration" />
+			<ComponentRef Id="StartMenuShortcut" />
+			<Feature Id="PathFeature" Title="CLI command on user PATH" Level="1" AllowAdvertise="no">
+				<ComponentRef Id="UserPath" />
+			</Feature>
+			<Feature Id="DesktopFeature" Title="Desktop shortcut" Level="2" AllowAdvertise="no">
+				<ComponentRef Id="DesktopShortcut" />
+			</Feature>
+		</Feature>
+		<UIRef Id="EditorSetupUI" />
+	</Package>
+</Wix>

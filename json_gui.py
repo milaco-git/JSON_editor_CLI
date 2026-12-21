@@ -15,7 +15,7 @@ PALETTES = {
 	'light': dict(bg='#ffffff', panel='#fafafd', text='#202020', muted='#616161', header='#f3f3f3', select='#dbe7f3', selected='#202020', border='#e4e5e6', accent='#0069cc', entry='#ffffff', preview='#ffffff', menu='#fafafd', key='#0451a5', string='#a31515', number='#098658', literal='#0000ff', punct='#333333'),
 	'dark': dict(bg='#121314', panel='#191a1b', text='#cccccc', muted='#969696', header='#202122', select='#373d43', selected='#ffffff', border='#303133', accent='#297aa0', entry='#202122', preview='#121314', menu='#202122', key='#9cdcfe', string='#ce9178', number='#b5cea8', literal='#569cd6', punct='#d4d4d4')}
 
-PREFS = Path(os.environ.get('APPDATA') or os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'standalone-json-editor'/'preferences.json'
+from json_paths import PREFERENCES as PREFS
 
 
 def load_preferences():

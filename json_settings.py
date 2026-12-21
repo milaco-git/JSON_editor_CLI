@@ -1,14 +1,13 @@
 """Shared persistent application settings, independent of edited documents."""
 import copy
-import os
 from pathlib import Path
 from json_core import strict_load, encode, atomic_write
-ROOT = Path(__file__).resolve().parent
-SETTINGS = Path(os.environ.get('JSON_EDITOR_SETTINGS', str(ROOT/'json_editor_settings.json'))).absolute()
+from json_paths import ROOT, DATA_ROOT, SETTINGS, initialize_settings, initialize_library
 DEFAULTS = {'appearance': {'theme': 'dark'}, 'model_library': {'directory': 'models_lib', 'registry_file': 'models_library.json', 'auto_load': True, 'auto_save': True}}
 
 
 def load_settings():
+	initialize_settings(SETTINGS)
 	if not SETTINGS.exists(): return copy.deepcopy(DEFAULTS)
 	v = strict_load(SETTINGS.read_text(encoding='utf-8-sig'))
 	if not isinstance(v,dict): raise ValueError('Settings must be an object.')
@@ -39,4 +38,6 @@ def save_settings(v):
 
 def registry_path(settings, override=None):
 	if override: return Path(override).resolve()
-	lib=settings['model_library']; return (ROOT/Path(lib['directory'])/lib['registry_file']).resolve()
+	lib=settings['model_library']; path=(DATA_ROOT/Path(lib['directory'])/lib['registry_file']).resolve()
+	initialize_library(path)
+	return path
