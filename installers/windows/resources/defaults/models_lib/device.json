@@ -1,0 +1,11 @@
+{
+	"name": "New Device",
+	"enabled": true,
+	"address": 0,
+	"timeout": 1000,
+	"parameters": {
+		"frequency": 100,
+		"gain": 1.0
+	},
+	"tags": []
+}

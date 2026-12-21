@@ -1,9 +1,8 @@
 # Next development steps
 
-1. Review this phase 1–2 revision 3 checkpoint on `develop/v1.1.0`; preserve the local LICENSE, .gitignore, settings, models and stable v1.0.0 tag.
-2. Test Editor Settings Apply/Cancel/Restore Defaults, View synchronization and startup; verify export-and-register including archive conflicts, auto-save confirmation, unsaved edits and CLI with PowerShell quoting. Check native Windows clipboard and small-window rendering.
-3. Rerun the complete revision 3 suite on Windows, check for callback exceptions and manually verify Modified on direct receiving containers, Undo/Redo and restore; commit reviewed changes only after Windows acceptance.
-4. Implement production MSI and Burn installer (013–041); WiX 5.0.2 lab tested by user with .NET SDK 10.0.405. Production prerequisite detection, upgrade, repair and user data protection still require development and real Windows validation. Review tool support/licensing before public release.
-5. Implement/review GitHub Actions and release packaging (042–052), generate actual MSI, EXE, ZIP and SHA-256 checksums, then validate, merge and tag v1.1.0. No final release yet.
+1. Apply Phase 4 on `develop/v1.2.0`, preserving personal data and stable tags. Remove previous same-version test MSI/Burn using its own uninstall flow and keep data before installing a newly built Phase 4 package.
+2. Run BuildAll.cmd with the pinned WiX 5.0.2 environment. Inspect native MSI validation and all logs. Confirm the three artifacts and SHA-256. Do not distribute unsigned or unvalidated artifacts as an accepted release.
+3. Run 82 Windows tests, including the isolated PowerShell cleanup test, and complete native MSI/Burn acceptance. Test default keep, one checkbox only, both confirmations, cancel, silent default/explicit cleanup, repair, upgrade, custom/external libraries, locked and junction paths. Test a clean offline Windows VM without Python and retain Python on uninstall.
+4. Review the signing decision and validation report; commit and push reviewed source, merge/tag and publish only after acceptance. GitHub Actions remain deferred.
 
 No Drag & Drop, sidecars, persistent provenance or nonstandard JSON types without an explicit new decision.

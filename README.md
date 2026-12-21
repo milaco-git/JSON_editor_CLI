@@ -1,4 +1,4 @@
-# JSON_editor_CLI — V1.1.0 (development checkpoint)
+# JSON_editor_CLI — V1.2.0 (Phase 4 release candidate source checkpoint)
 
 Generic JSON document editor, GUI and headless CLI. Python 3.10+ and Tkinter for GUI; no third-party Python packages. Independent of XF, VS Code and any IDE.
 
@@ -49,7 +49,7 @@ See [project context](docs/PROJECT_CONTEXT.md), [instructions](docs/PROJECT_INST
 
 ## V1.1.0 development checkpoint — editor features
 
-This package implements requirements JSON-CLI-V1.1-001–012 and test portability corrections 053–056. Revision 2 corrected test portability and passed all 53 tests on Windows according to the user. Revision 3 implements 057–063: inserting from a model marks the direct receiving container, while the inserted nodes start unmodified. It is not the final V1.1.0 release; Windows installers and GitHub Actions remain pending. The application version reports the target version 1.1.0. Keep the stable V1.0.0 tag unchanged.
+This package implements requirements JSON-CLI-V1.1-001–012 and test portability corrections 053–056. Revision 2 corrected test portability and passed all 53 tests on Windows according to the user. Revision 3 implements 057–063: inserting from a model marks the direct receiving container, while the inserted nodes start unmodified. The user confirmed 57/57 Windows tests and manual validation for revision 3; v1.1.0 was merged and tagged, as confirmed by the user's Git output. This V1.2.0 checkpoint derives from the renamed V1.1.0 Alpha archive. Windows installers and GitHub Actions remain pending. Preserve both stable tags.
 
 Settings → Editor Settings now includes a Color theme choice (Dark/Light). Apply persists the selection and updates View immediately; Cancel discards dialog changes. Restore Defaults stages Dark until Apply. A theme-only Apply preserves the currently loaded library and invocation override.
 
@@ -60,3 +60,32 @@ python json_editor.py --file tests/fixtures/settings.json --export-and-register-
 ```
 
 This explicit operation writes to the configured library. Use a separate test library for experiments. Back up personal models and settings before applying the checkpoint to a working copy; do not overwrite them with the distributed defaults.
+
+## V1.2.0 phase 1 — installed and portable runtime
+
+The application reports version 1.2.0. The portable entry point and CLI syntax remain compatible. The new installed launchers select a separate user data root under `%LOCALAPPDATA%\JSON_editor_CLI`; seed resources are independent of the portable working library. See [Windows installer development](installers/windows/README.md) for precise layout, first-use behavior, launcher usage, safety limits and remaining installer work. See [V1.2 validation](VALIDATION_V1.2.md). The MSI and Burn sources, optional confirmed data cleanup and BuildAll.cmd release pipeline are included. Native Windows compilation and acceptance of Phase 4 are pending. No installer binaries are included.
+
+## Build the Windows MSI (phase 2)
+
+From PowerShell on a Windows x64 development machine with WiX 5.0.2 and the pinned UI/Util extensions:
+
+```powershell
+.\installers\windows\Build.cmd
+```
+
+See [Windows MSI build and acceptance guide](installers/windows/README.md) for native validation, guided install, repair and uninstall. Application/user data separation is retained. The generated MSI requires an existing Python with Tkinter. The build has not yet been executed on native Windows for this source checkpoint.
+
+## V1.2.0 phase 3 — Burn setup sources
+
+Run `.\installers\windows\BuildSetup.cmd` on Windows to build the MSI and an embedded Python prerequisite bundle. The existing MSI-only Build.cmd is unchanged. See [installer guide](installers/windows/README.md#phase-3--burn-setup-source-checkpoint) for prerequisite consent, pinning and acceptance tests. Native Burn validation is pending.
+
+
+## Windows release packaging (Phase 4)
+
+On the Windows development PC with the pinned WiX 5.0.2 toolchain and Python 3.10+:
+
+```powershell
+.\installers\windows\BuildAll.cmd
+```
+
+This builds MSI and Burn in fresh staging, runs native MSI validation, creates a clean portable/source ZIP from an explicit manifest and checks the SHA-256 of all three packages before publishing. See [installer guide](installers/windows/README.md) for individual builds, uninstall options and acceptance procedures. Personal data is preserved by default. Optional cleanup requires two confirmations and is limited to the installed default settings, preferences and Model Library. Python and external libraries remain outside its scope. The Phase 4 packages are unsigned and not yet accepted for publication.

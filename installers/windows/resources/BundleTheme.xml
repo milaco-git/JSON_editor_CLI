@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original English theme for the WiX 5.0.2 standard bootstrapper application.
+     Standard page and control names are the WixStdBA interface contract. -->
+<Theme xmlns="http://wixtoolset.org/schemas/v4/thmutil">
+	<Font Id="0" Height="-13" Weight="400" Foreground="windowtext" Background="window">Segoe UI</Font>
+	<Font Id="1" Height="-23" Weight="600" Foreground="windowtext">Segoe UI</Font>
+	<Font Id="2" Height="-16" Weight="600" Foreground="windowtext">Segoe UI</Font>
+	<Window Width="540" Height="360" HexStyle="100a0000" FontId="0" Caption="JSON_editor_CLI Setup">
+		<Label X="20" Y="16" Width="500" Height="35" FontId="1" Visible="yes">JSON_editor_CLI Setup</Label>
+		<Page Name="Loading">
+			<Label X="20" Y="70" Width="500" Height="36" FontId="2">Checking installation state...</Label>
+		</Page>
+		<Page Name="Help">
+			<Label X="20" Y="70" Width="500" Height="30" FontId="2">Command-line options</Label>
+			<Label X="20" Y="110" Width="500" Height="170">Use /install, /repair or /uninstall. Use /quiet or /passive for unattended operation and /log to specify a log file. Personal data is retained unless removal and confirmation are both explicitly selected.</Label>
+			<Button Name="HelpCloseButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0"><Text>Close</Text><CloseWindowAction /></Button>
+		</Page>
+		<Page Name="Install">
+			<Label X="20" Y="60" Width="500" Height="25" FontId="2">License and prerequisites</Label>
+			<Richedit Name="EulaRichedit" X="20" Y="92" Width="500" Height="172" TabStop="yes" FontId="0" HexStyle="800000" />
+			<Checkbox Name="EulaAcceptCheckbox" X="20" Y="276" Width="500" Height="24" TabStop="yes" FontId="0">I accept the license and conditional Python installation.</Checkbox>
+			<Button Name="InstallButton" X="330" Y="315" Width="90" Height="28" TabStop="yes" FontId="0">Install</Button>
+			<Button Name="InstallCancelButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0"><Text>Cancel</Text><CloseWindowAction /></Button>
+		</Page>
+		<Page Name="Modify">
+			<Label X="20" Y="62" Width="500" Height="30" FontId="2">Repair or uninstall</Label>
+			<Label X="20" Y="100" Width="500" Height="45">Personal data is retained by default. To delete installed settings, preferences and the default Model Library, select both boxes before Uninstall.</Label>
+			<Checkbox Name="RemovePersonalData" X="20" Y="152" Width="500" Height="24" TabStop="yes" FontId="0">Remove personal settings and default Model Library</Checkbox>
+			<Checkbox Name="ConfirmPersonalData" X="20" Y="182" Width="500" Height="24" TabStop="yes" FontId="0">I confirm permanent deletion of these personal data</Checkbox>
+			<Label X="20" Y="218" Width="500" Height="68">Close the editor and back up your models first. Repair never deletes data. External libraries, other documents and Python remain untouched. Review the MSI log if cleanup is incomplete.</Label>
+			<Button Name="RepairButton" X="230" Y="315" Width="90" Height="28" TabStop="yes" FontId="0" HideWhenDisabled="yes">Repair</Button>
+			<Button Name="UninstallButton" X="330" Y="315" Width="90" Height="28" TabStop="yes" FontId="0">Uninstall</Button>
+			<Button Name="ModifyCancelButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0"><Text>Cancel</Text><CloseWindowAction /></Button>
+		</Page>
+		<Page Name="Progress">
+			<Label X="20" Y="66" Width="500" Height="30" FontId="2">Applying changes</Label>
+			<Label Name="OverallProgressPackageText" X="20" Y="115" Width="500" Height="25" FontId="0" />
+			<Progressbar Name="OverallCalculatedProgressbar" X="20" Y="150" Width="500" Height="18" />
+			<Button Name="ProgressCancelButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0">Cancel</Button>
+		</Page>
+		<Page Name="Success">
+			<Label X="20" Y="70" Width="500" Height="30" FontId="2">Operation completed</Label>
+			<Label X="20" Y="110" Width="500" Height="64">Setup has finished. For an explicitly requested personal-data removal, check the MSI log to confirm cleanup.</Label>
+			<Label X="20" Y="240" Width="500" Height="40" VisibleCondition="WixStdBARestartRequired">Windows must restart to finish applying changes.</Label>
+			<Button Name="SuccessRestartButton" X="330" Y="315" Width="90" Height="28" TabStop="yes" FontId="0" HideWhenDisabled="yes">Restart</Button>
+			<Button Name="SuccessCloseButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0"><Text>Close</Text><CloseWindowAction /></Button>
+		</Page>
+		<Page Name="Failure">
+			<Label X="20" Y="70" Width="500" Height="30" FontId="2">Setup could not complete</Label>
+			<Hypertext Name="FailureLogFileLink" X="20" Y="112" Width="500" Height="36" TabStop="yes" FontId="0" HideWhenDisabled="yes">#(loc.FailureHyperlinkLogText)</Hypertext>
+			<Hypertext Name="FailureMessageText" X="20" Y="160" Width="500" Height="88" TabStop="yes" FontId="0" HideWhenDisabled="yes" />
+			<Button Name="FailureRestartButton" X="330" Y="315" Width="90" Height="28" TabStop="yes" FontId="0" HideWhenDisabled="yes">Restart</Button>
+			<Button Name="FailureCloseButton" X="430" Y="315" Width="90" Height="28" TabStop="yes" FontId="0"><Text>Close</Text><CloseWindowAction /></Button>
+		</Page>
+	</Window>
+</Theme>

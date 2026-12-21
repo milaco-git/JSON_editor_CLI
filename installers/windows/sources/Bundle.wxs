@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+	<Bundle Name="JSON_editor_CLI Setup" Manufacturer="Mirco Lancioni" Version="1.2.0" UpgradeCode="B1B61659-FFBC-44B4-B08E-2E993E0C6CF7">
+		<BootstrapperApplication>
+			<bal:WixStandardBootstrapperApplication Theme="rtfLicense" LicenseFile="$(var.SourceRoot)\installers\windows\resources\BundleLicense.rtf" SuppressOptionsUI="yes" ThemeFile="$(var.SourceRoot)\installers\windows\resources\BundleTheme.xml" />
+		</BootstrapperApplication>
+		<Variable Name="RemovePersonalData" Type="numeric" Value="0" bal:Overridable="yes" />
+		<Variable Name="ConfirmPersonalData" Type="numeric" Value="0" bal:Overridable="yes" />
+		<!-- Registry discovery only; MSI performs the actual interpreter/Tk check. -->
+		<util:RegistrySearch Id="SearchPython10HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.10\InstallPath" Variable="Python10HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython10HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.10\InstallPath" Variable="Python10HKLM" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython11HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.11\InstallPath" Variable="Python11HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython11HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.11\InstallPath" Variable="Python11HKLM" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython12HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.12\InstallPath" Variable="Python12HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython12HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.12\InstallPath" Variable="Python12HKLM" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython13HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.13\InstallPath" Variable="Python13HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython13HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.13\InstallPath" Variable="Python13HKLM" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython14HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.14\InstallPath" Variable="Python14HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython14HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.14\InstallPath" Variable="Python14HKLM" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython15HKCU" Root="HKCU" Key="Software\Python\PythonCore\3.15\InstallPath" Variable="Python15HKCU" Result="exists" Bitness="always64" />
+		<util:RegistrySearch Id="SearchPython15HKLM" Root="HKLM" Key="Software\Python\PythonCore\3.15\InstallPath" Variable="Python15HKLM" Result="exists" Bitness="always64" />
+		<Chain>
+			<!-- The prerequisite is shared software: never remove it during rollback or uninstall. -->
+			<ExePackage Id="PythonRuntime" SourceFile="$(var.PythonInstaller)" Compressed="yes" PerMachine="no" Permanent="yes" Vital="yes" DetectCondition="Python10HKCU OR Python10HKLM OR Python11HKCU OR Python11HKLM OR Python12HKCU OR Python12HKLM OR Python13HKCU OR Python13HKLM OR Python14HKCU OR Python14HKLM OR Python15HKCU OR Python15HKLM" InstallArguments="/passive InstallAllUsers=0 Include_tcltk=1 Include_exe=1 Include_lib=1 Include_launcher=0 Include_test=0 PrependPath=0 AssociateFiles=0 Shortcuts=0" />
+			<MsiPackage Id="EditorMsi" SourceFile="$(var.EditorMsi)" Compressed="yes" Vital="yes" bal:DisplayInternalUICondition="WixBundleAction = 6 AND WixBundleUILevel = 4">
+				<MsiProperty Name="REMOVEEDITORPERSONALDATA" Value="1" Condition="WixBundleAction = 4 AND RemovePersonalData = 1 AND ConfirmPersonalData = 1" />
+				<MsiProperty Name="CONFIRMEDITORPERSONALDATA" Value="1" Condition="WixBundleAction = 4 AND RemovePersonalData = 1 AND ConfirmPersonalData = 1" />
+			</MsiPackage>
+		</Chain>
+	</Bundle>
+</Wix>

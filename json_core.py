@@ -10,7 +10,7 @@ from pathlib import Path
 
 from json_session import EditingSession
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 
 NATIVE_TYPES = ('object', 'array', 'string', 'int', 'float', 'boolean', 'null')
 TYPES = NATIVE_TYPES

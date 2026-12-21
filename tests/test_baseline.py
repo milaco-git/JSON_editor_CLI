@@ -23,7 +23,7 @@ class BaselineTests(unittest.TestCase):
 				result = subprocess.run([sys.executable, str(ROOT/'json_editor.py'), *args], cwd=temp, env=env, capture_output=True, text=True, encoding='utf-8', timeout=15)
 				self.assertEqual(result.returncode, 0, result.stderr)
 				return result.stdout
-			self.assertEqual(cli('--version').strip(), 'JSON_editor_CLI 1.1.0')
+			self.assertEqual(cli('--version').strip(), 'JSON_editor_CLI 1.2.0')
 			info = json.loads(cli('--model-library-info'))
 			self.assertEqual(Path(info['directory']), ROOT/'models_lib')
 			self.assertEqual(Path(info['registry_file']), ROOT/'models_lib/models_library.json')
