@@ -1,35 +1,23 @@
-# Validation report — JSON_editor_CLI V1.2.0 phase 2
+# V1.2.0 Phase 3 validation
 
-## Scope
+Baseline: Phase 2 source archive, preserved. Previous report and log retained in docs/history. The user supplied a screenshot confirming successful native MSI compilation; no independent MSI runtime or Burn logs were supplied. No native Windows build was performed in this environment.
 
-Actual source baseline: `JSON_editor_CLI_v1.2.0_phase1.zip`, extracted and compared byte-for-byte before changes. The user reported Phase 1 working on Windows; no detailed native log or checklist results were supplied in the latest confirmation. See [Phase 1 report](docs/history/VALIDATION_V1.2_PHASE1.md). No remote repository read/write or commit performed. The source checkpoint retains version 1.2.0; it is not a compiled MSI or final release.
+The Linux full suite was interrupted by the execution time limit after the GUI group and part of the installed runtime group. Remaining groups were rerun separately. See docs/TEST_RESULTS_V1.2.txt for actual output; no claim of a single uninterrupted successful suite is made. Three new static Burn tests check chain, version, registry discovery, permanent prerequisite, pinned payload and consent. Static checks do not prove WiX schema compilation or native behavior.
 
-## Executed tests
+Application modules, launchers and Product.wxs/UI.wxs remain byte-identical to Phase 2. New bundle source and scripts are delivered without binaries. Python download/signature verification and Burn compilation must be exercised on Windows. The embedded Python installer is pinned to 3.14.11, with the published SHA-256; no claim of independent binary verification is made in this environment. Standard registry discovery may miss unregistered interpreters or detect stale installs; MSI verifies selected runtime. Python remains installed on cancellation/rollback. Optional user-data removal, signing and complete portable release packaging are pending. No commit/push performed.
 
-Linux, Python 3.13.5, Tkinter, Xvfb 1920x1080x24 with isolated XDG_CONFIG_HOME. Full regression: `python -m unittest discover -s tests -v`, 68 tests in 79.314 seconds, OK. Actual log: [TEST_RESULTS_V1.2.txt](docs/TEST_RESULTS_V1.2.txt). No callback exception reported.
+## Phase 3 revision 2 — build log correction
 
-| Group | Passed |
-|---|---:|
-| Baseline | 1/1 |
-| CLI | 14/14 |
-| Core | 7/7 |
-| GUI | 21/21 |
-| Installed runtime | 6/6 |
-| Installer source checks | 5/5 |
-| Model Library | 6/6 |
-| Session | 8/8 |
-| Total | 68/68 |
+Requirement JSON-CLI-V1.2-013: pre-create bundle-build.log so that a quiet WiX build can still publish its log. The user confirmed the Windows build worked after applying this correction manually. No native Windows execution was performed by the authoring environment. No claim is made about installation, offline operation, repair, upgrade or uninstall. The Phase 3 application and WiX XML sources are unchanged. Only the static installer and bundle regression groups were rerun for this revision; the previous application results are inherited, not newly executed. See the appended test output in docs/TEST_RESULTS_V1.2.txt.
 
-The five new tests verify the explicit payload allowlist and version match, component identities/HKCU key paths and no destructive removal, prerequisite probe Python syntax and action sequencing, UI option/shortcut/PATH source properties, and first-use theme behavior without overriding existing settings. XML well-formedness was checked, not schema compilation. Static checks do not prove MSI runtime behavior. The registry-backed theme retrieval is not exercised against native Windows registry in Linux.
 
-## Changes and limitations
+## Phase 4 source checkpoint
 
-- Application changes limited to `json_paths.py` and the two installed launchers; portable settings/models and unrelated application modules are byte-identical to Phase 1.
-- The MSI wizard, Python lookup and runtime probe, install/repair/uninstall authoring and scripts are delivered as source. WiX/.NET/PowerShell and native Windows Installer are unavailable in this Linux environment. No MSI binary has been built, no ICE validation performed and no native CMD, registry, shortcut, PATH, prerequisite, MSI installation, upgrade or repair executed. Compilation may require corrections on the target toolchain.
-- Python registry detection is bounded to standard PythonCore 3.10–3.15 and a previous installer registration; manual path supports other compatible Python distributions. An invalid selected interpreter fails the setup instead of automatically trying every candidate.
-- The installer allows a new/empty destination and a registered prior destination on major upgrade. It does not manage personal files. Default data retention is authored; explicitly optional deletion is deferred.
-- MSI optional features use the standard selection tree instead of custom checkboxes; repair and removal are available, relocation disabled. The initial theme is only used for absent default installed settings.
-- Native prerequisite failure behavior, all installer choices, silent installation, per-user PATH update/removal, cleanup and major upgrade must be verified before release. The package is unsigned; signing and Burn are not part of this checkpoint.
-- Installer-specific `.gitignore` excludes generated build/output folders. Existing root LICENSE and .gitignore are not replaced. The source ZIP preserves all Phase 1 files, including its previous validation records under docs/history.
+Baseline: `JSON_editor_CLI_v1.2.0_phase3_rev2.zip`, preserved. Approved requirements 014–021 authored. Product.wxs and UI.wxs add explicit double-confirmation cleanup on successful full uninstall; Bundle.wxs passes the two opt-ins only for uninstall and references an original English theme. The fixed PowerShell cleanup refuses reparse points and locks and uses a user-impersonated commit action. BuildAll stages the MSI/Burn and portable ZIP, calls native MSI validation, checks ZIP content and binary headers and verifies SHA-256. Python application modules, launchers and clean seed resources are unchanged. No native Windows build, native PowerShell cleanup test, MSI database validation, Burn theme/runtime validation, or installer acceptance was performed in this Linux environment. Older confirmed build results do not validate this changed installer. The authoring environment lacks WiX/.NET/Windows PowerShell. No binary signature or end-user offline test has been established.
 
-See [Windows MSI build and acceptance guide](installers/windows/README.md) for exact commands.
+Regression: 82 discovered tests. The combined Linux run was interrupted by the environment time limit after the GUI group and two Installed tests. Installed and remaining groups were rerun separately. 81 unique tests passed, including all 72 pre-existing tests and nine new cross-platform tests; one new native Windows PowerShell test was skipped because Linux is not Windows. No Tkinter callback exception was recorded. See the actual logs in docs/TEST_RESULTS_V1.2.txt. Packaging tests use simulated binary headers for source-level verification and cannot establish native package validity. Windows acceptance is required before merge/release. Previous Phase 3 Rev2 report and log retained in docs/history.
+
+
+## Phase 4 revision 2 — Windows validation corrections
+
+User log: initial BuildAll failed because Python discovery returned two executables. The manually corrected selection succeeded and built MSI and Burn; native MSI validation then stopped with exit 204 (ICE34 and ICE69 errors, ICE03 and ICE91 warnings). Previous release output was preserved according to the log. Approved corrective requirements 022–030 are addressed at source level. The selector chooses the first real PATH executable and rejects WindowsApps aliases, including explicit aliases. The existing version probe remains mandatory. The radio control now uses an independent defaulted EditorTheme property; INITIALTHEME retains its original explicit > saved > dark precedence and receives the UI selection on Next. Both shortcuts use INSTALLFOLDER-relative launcher arguments. The long fixed runtime and encoded cleanup payloads are stored in private Property table entries and expanded by the existing short type-51 Custom Actions. No cleanup code, consent guards, execution context, rollback behavior, component identities or application modules changed. ICE91 warnings are expected for the deliberately per-user-only package (Scope=perUser and NOT ALLUSERS launch condition); no ICE suppression is introduced. All validation remains enabled. Native compilation, ICE results, theme UI, property expansion and uninstall execution require Windows confirmation. Linux: 85 distinct passes and two Windows-only skips across runs; full run timed out during Installed tests, and remaining groups were rerun. No commit/push performed.

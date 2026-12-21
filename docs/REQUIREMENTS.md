@@ -145,3 +145,46 @@ The user approved proceeding with the phase 1 scope. These IDs detail, but do no
 | JSON-CLI-V1.2-012 | Documentation and regression tests | Implemented; see validation report |
 
 Original installer requirements 023–026, 028 and 032 are partially addressed by this runtime phase; MSI registration, actual installed upgrade and native launchers still require acceptance. Requirements 013–041 otherwise remain open for subsequent phases. GitHub automation is deferred.
+
+## Phase 3 status
+
+Original approved requirements JSON-CLI-V1.1-015, 016 and 038–040: Burn source, conditional Python installation and build automation authored; native compilation and acceptance pending. Runtime compatibility is checked by the existing MSI; registry-only Burn discovery does not guarantee a usable interpreter. Requirement 031 (never uninstall Python) is authored via a permanent prerequisite. Requirement 030 (optional explicit personal-data removal) remains open. No new requirement IDs are introduced by this checkpoint.
+
+## Phase 3 revision 2
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.2-013 | Create the Burn build log before invoking WiX, including quiet successful builds | Approved and implemented; corrected Windows build reported successful by user |
+
+
+## Phase 4 — approved uninstall and release requirements
+
+The user approved all requirements 014–021 and authorized implementation. Native Windows MSI/Burn execution is a separate acceptance gate.
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.2-014 | Optional removal of installed personal data during uninstall | Authored in MSI/Burn; Windows acceptance pending |
+| JSON-CLI-V1.2-015 | Preserve settings and models by default | Default-preserving conditions authored; Windows acceptance pending |
+| JSON-CLI-V1.2-016 | Explicit confirmation before removal | Two independent opt-ins in both maintenance UIs and explicit unattended properties; Windows acceptance pending |
+| JSON-CLI-V1.2-017 | BuildAll.cmd for complete release packaging | Implemented; native build pending |
+| JSON-CLI-V1.2-018 | Generate clean portable ZIP | Implemented and tested |
+| JSON-CLI-V1.2-019 | SHA-256 for all three artifacts | Implemented and tested |
+| JSON-CLI-V1.2-020 | Verify artifacts before publication | ZIP/content/checksum tests passed; native MSI validation and EXE build pending |
+| JSON-CLI-V1.2-021 | Documentation and regression tests | Implemented; 81 Linux passes, one Windows-only test pending |
+
+Original installer requirement JSON-CLI-V1.1-030 is addressed by the Phase 4 source implementation, not yet accepted on Windows. No personal data deletion is enabled by default, on repair, or on upgrade. The standard MSI/Burn binaries from Phase 3 are not evidence of Phase 4 behavior.
+
+
+## Phase 4 revision 2 — approved corrections
+
+| ID | Requirement | Status |
+|---|---|---|
+| JSON-CLI-V1.2-022 | Select one build Python executable | Implemented; manual predecessor fix confirmed by user |
+| JSON-CLI-V1.2-023 | Reject WindowsApps execution aliases | Implemented; native revision acceptance pending |
+| JSON-CLI-V1.2-024 | Regression for multiple interpreters | Static pass; native mock test pending |
+| JSON-CLI-V1.2-025 | Correct ICE34 default theme | Authored; native ICE pending |
+| JSON-CLI-V1.2-026 | Correct ICE69 shortcut references | Authored; native ICE pending |
+| JSON-CLI-V1.2-027 | Shorten runtime probe CustomAction target | Authored; native ICE pending |
+| JSON-CLI-V1.2-028 | Shorten cleanup CustomAction target | Authored; native ICE and cleanup pending |
+| JSON-CLI-V1.2-029 | Document intentional per-user ICE91 warnings | Scope verified statically; native acceptance pending |
+| JSON-CLI-V1.2-030 | Update regressions and validation report | Implemented |

@@ -1,4 +1,8 @@
+Phase 3: initial suite interrupted by execution timeout; completed groups below.
 test_distribution_and_default_library (test_baseline.BaselineTests.test_distribution_and_default_library) ... ok
+test_bundle_identity_and_chain (test_bundle_sources.BundleSourcesTests.test_bundle_identity_and_chain) ... ok
+test_pinned_payload_and_consent (test_bundle_sources.BundleSourcesTests.test_pinned_payload_and_consent) ... ok
+test_prerequisite_preservation_and_detection (test_bundle_sources.BundleSourcesTests.test_prerequisite_preservation_and_detection) ... ok
 test_clipboard_dispatch (test_cli.CliTests.test_clipboard_dispatch) ... ok
 test_export_and_register_failures (test_cli.CliTests.test_export_and_register_failures) ... ok
 test_export_and_register_model (test_cli.CliTests.test_export_and_register_model) ... ok
@@ -45,19 +49,40 @@ test_existing_directory_and_invalid_settings_are_preserved (test_installed.Insta
 test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
 test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... ok
 test_help_version_are_side_effect_free (test_installed.InstalledTests.test_help_version_are_side_effect_free) ... ok
+test_overrides_and_custom_paths (test_installed.InstalledTests.test_overrides_and_custom_paths) ... 
+Separate group reruns:
+test_existing_directory_and_invalid_settings_are_preserved (test_installed.InstalledTests.test_existing_directory_and_invalid_settings_are_preserved) ... ok
+test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
+test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... ok
+test_help_version_are_side_effect_free (test_installed.InstalledTests.test_help_version_are_side_effect_free) ... ok
 test_overrides_and_custom_paths (test_installed.InstalledTests.test_overrides_and_custom_paths) ... ok
 test_portable_and_installed_preferences (test_installed.InstalledTests.test_portable_and_installed_preferences) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.322s
+
+OK
 test_component_ownership_and_no_data_deletion (test_installer_sources.InstallerSourcesTests.test_component_ownership_and_no_data_deletion) ... ok
 test_initial_theme_only_seeds_absent_settings (test_installer_sources.InstallerSourcesTests.test_initial_theme_only_seeds_absent_settings) ... ok
 test_payload_allowlist_and_versions (test_installer_sources.InstallerSourcesTests.test_payload_allowlist_and_versions) ... ok
 test_runtime_probe_and_maintenance_conditions (test_installer_sources.InstallerSourcesTests.test_runtime_probe_and_maintenance_conditions) ... ok
 test_ui_features_shortcuts_and_user_path (test_installer_sources.InstallerSourcesTests.test_ui_features_shortcuts_and_user_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.769s
+
+OK
 test_archive_restart_independence (test_model_library.LibraryTests.test_archive_restart_independence) ... ok
 test_conflict_invalid_missing (test_model_library.LibraryTests.test_conflict_invalid_missing) ... ok
 test_corrupt_registry_preserved (test_model_library.LibraryTests.test_corrupt_registry_preserved) ... ok
 test_external_registry_conflict (test_model_library.LibraryTests.test_external_registry_conflict) ... ok
 test_import_and_delete_rollback (test_model_library.LibraryTests.test_import_and_delete_rollback) ... ok
 test_import_path_migration (test_model_library.LibraryTests.test_import_path_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.029s
+
+OK
 test_array_paths_rename_duplicate_and_delete (test_session.SessionTests.test_array_paths_rename_duplicate_and_delete) ... ok
 test_import_and_restore (test_session.SessionTests.test_import_and_restore) ... ok
 test_model_insertion_preserves_other_changes (test_session.SessionTests.test_model_insertion_preserves_other_changes) ... ok
@@ -68,6 +93,296 @@ test_save_no_metadata_and_reopen (test_session.SessionTests.test_save_no_metadat
 test_structure_and_failed_edit (test_session.SessionTests.test_structure_and_failed_edit) ... ok
 
 ----------------------------------------------------------------------
-Ran 68 tests in 79.314s
+Ran 8 tests in 0.015s
 
 OK
+
+Phase 3 revision 2 — actual targeted static test runs (Linux):
+
+$ -m unittest discover -s tests -p test_bundle_sources.py -v
+test_bundle_identity_and_chain (test_bundle_sources.BundleSourcesTests.test_bundle_identity_and_chain) ... ok
+test_bundle_log_exists_before_quiet_build (test_bundle_sources.BundleSourcesTests.test_bundle_log_exists_before_quiet_build) ... ok
+test_pinned_payload_and_consent (test_bundle_sources.BundleSourcesTests.test_pinned_payload_and_consent) ... ok
+test_prerequisite_preservation_and_detection (test_bundle_sources.BundleSourcesTests.test_prerequisite_preservation_and_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+$ -m unittest discover -s tests -p test_installer_sources.py -v
+test_component_ownership_and_no_data_deletion (test_installer_sources.InstallerSourcesTests.test_component_ownership_and_no_data_deletion) ... ok
+test_initial_theme_only_seeds_absent_settings (test_installer_sources.InstallerSourcesTests.test_initial_theme_only_seeds_absent_settings) ... ok
+test_payload_allowlist_and_versions (test_installer_sources.InstallerSourcesTests.test_payload_allowlist_and_versions) ... ok
+test_runtime_probe_and_maintenance_conditions (test_installer_sources.InstallerSourcesTests.test_runtime_probe_and_maintenance_conditions) ... ok
+test_ui_features_shortcuts_and_user_path (test_installer_sources.InstallerSourcesTests.test_ui_features_shortcuts_and_user_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.113s
+
+OK
+
+
+## Phase 4 — actual Linux regression output
+Python 3.13.5, Tk 8.6, Xvfb 1920x1080. 81 unique PASS, one Windows-only SKIP.
+
+Initial full run (interrupted by environment time limit):
+test_distribution_and_default_library (test_baseline.BaselineTests.test_distribution_and_default_library) ... ok
+test_bundle_identity_and_chain (test_bundle_sources.BundleSourcesTests.test_bundle_identity_and_chain) ... ok
+test_bundle_log_exists_before_quiet_build (test_bundle_sources.BundleSourcesTests.test_bundle_log_exists_before_quiet_build) ... ok
+test_pinned_payload_and_consent (test_bundle_sources.BundleSourcesTests.test_pinned_payload_and_consent) ... ok
+test_prerequisite_preservation_and_detection (test_bundle_sources.BundleSourcesTests.test_prerequisite_preservation_and_detection) ... ok
+test_clipboard_dispatch (test_cli.CliTests.test_clipboard_dispatch) ... ok
+test_export_and_register_failures (test_cli.CliTests.test_export_and_register_failures) ... ok
+test_export_and_register_model (test_cli.CliTests.test_export_and_register_model) ... ok
+test_failure_codes_and_no_mutation (test_cli.CliTests.test_failure_codes_and_no_mutation) ... ok
+test_gui_dispatch_flags (test_cli.CliTests.test_gui_dispatch_flags) ... ok
+test_info_and_creation (test_cli.CliTests.test_info_and_creation) ... ok
+test_library_operations (test_cli.CliTests.test_library_operations) ... ok
+test_model_document_operations (test_cli.CliTests.test_model_document_operations) ... ok
+test_model_insertion_session_before_save (test_cli.CliTests.test_model_insertion_session_before_save) ... ok
+test_read_operations (test_cli.CliTests.test_read_operations) ... ok
+test_real_headless_process (test_cli.CliTests.test_real_headless_process) ... ok
+test_settings (test_cli.CliTests.test_settings) ... ok
+test_settings_and_session_commands (test_cli.CliTests.test_settings_and_session_commands) ... ok
+test_write_operations (test_cli.CliTests.test_write_operations) ... ok
+test_cli (test_core.CoreTests.test_cli) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_models (test_core.CoreTests.test_models) ... ok
+test_pointer_editing (test_core.CoreTests.test_pointer_editing) ... ok
+test_sidecar_ignored (test_core.CoreTests.test_sidecar_ignored) ... ok
+test_types_and_mixed_arrays (test_core.CoreTests.test_types_and_mixed_arrays) ... ok
+test_validation_report (test_core.CoreTests.test_validation_report) ... ok
+test_copy_controls (test_gui.GuiTests.test_copy_controls) ... ok
+test_editors (test_gui.GuiTests.test_editors) ... ok
+test_export_and_register_selection (test_gui.GuiTests.test_export_and_register_selection) ... ok
+test_export_registration_conflicts_and_errors (test_gui.GuiTests.test_export_registration_conflicts_and_errors) ... ok
+test_library_paths_and_import_path (test_gui.GuiTests.test_library_paths_and_import_path) ... ok
+test_model_columns_and_restore (test_gui.GuiTests.test_model_columns_and_restore) ... ok
+test_model_insertion_marks_direct_container (test_gui.GuiTests.test_model_insertion_marks_direct_container) ... ok
+test_models (test_gui.GuiTests.test_models) ... ok
+test_mouse_file_actions (test_gui.GuiTests.test_mouse_file_actions) ... ok
+test_mouse_models_and_about (test_gui.GuiTests.test_mouse_models_and_about) ... ok
+test_mouse_node_actions (test_gui.GuiTests.test_mouse_node_actions) ... ok
+test_mutation (test_gui.GuiTests.test_mutation) ... ok
+test_no_models (test_gui.GuiTests.test_no_models) ... ok
+test_pointer_dialog_examples (test_gui.GuiTests.test_pointer_dialog_examples) ... ok
+test_saved_document_archive (test_gui.GuiTests.test_saved_document_archive) ... ok
+test_session_lifetime_and_small_menu (test_gui.GuiTests.test_session_lifetime_and_small_menu) ... ok
+test_settings_theme_apply_cancel_defaults (test_gui.GuiTests.test_settings_theme_apply_cancel_defaults) ... ok
+test_theme_persistence_and_override (test_gui.GuiTests.test_theme_persistence_and_override) ... ok
+test_tree_theme_resize (test_gui.GuiTests.test_tree_theme_resize) ... ok
+test_validation_and_toolbar (test_gui.GuiTests.test_validation_and_toolbar) ... ok
+test_view_options_and_menu (test_gui.GuiTests.test_view_options_and_menu) ... ok
+test_existing_directory_and_invalid_settings_are_preserved (test_installed.InstalledTests.test_existing_directory_and_invalid_settings_are_preserved) ... ok
+test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
+test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... 
+[Interrupted; incomplete test line is not counted as a pass.]
+
+Installed group rerun:
+test_existing_directory_and_invalid_settings_are_preserved (test_installed.InstalledTests.test_existing_directory_and_invalid_settings_are_preserved) ... ok
+test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
+test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... ok
+test_help_version_are_side_effect_free (test_installed.InstalledTests.test_help_version_are_side_effect_free) ... ok
+test_overrides_and_custom_paths (test_installed.InstalledTests.test_overrides_and_custom_paths) ... ok
+test_portable_and_installed_preferences (test_installed.InstalledTests.test_portable_and_installed_preferences) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.298s
+
+OK
+
+Remaining groups:
+--- test_installer_sources ---
+test_component_ownership_and_no_data_deletion (test_installer_sources.InstallerSourcesTests.test_component_ownership_and_no_data_deletion) ... ok
+test_initial_theme_only_seeds_absent_settings (test_installer_sources.InstallerSourcesTests.test_initial_theme_only_seeds_absent_settings) ... ok
+test_payload_allowlist_and_versions (test_installer_sources.InstallerSourcesTests.test_payload_allowlist_and_versions) ... ok
+test_runtime_probe_and_maintenance_conditions (test_installer_sources.InstallerSourcesTests.test_runtime_probe_and_maintenance_conditions) ... ok
+test_ui_features_shortcuts_and_user_path (test_installer_sources.InstallerSourcesTests.test_ui_features_shortcuts_and_user_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.722s
+
+OK
+--- test_model_library ---
+test_archive_restart_independence (test_model_library.LibraryTests.test_archive_restart_independence) ... ok
+test_conflict_invalid_missing (test_model_library.LibraryTests.test_conflict_invalid_missing) ... ok
+test_corrupt_registry_preserved (test_model_library.LibraryTests.test_corrupt_registry_preserved) ... ok
+test_external_registry_conflict (test_model_library.LibraryTests.test_external_registry_conflict) ... ok
+test_import_and_delete_rollback (test_model_library.LibraryTests.test_import_and_delete_rollback) ... ok
+test_import_path_migration (test_model_library.LibraryTests.test_import_path_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.035s
+
+OK
+--- test_session ---
+test_array_paths_rename_duplicate_and_delete (test_session.SessionTests.test_array_paths_rename_duplicate_and_delete) ... ok
+test_import_and_restore (test_session.SessionTests.test_import_and_restore) ... ok
+test_model_insertion_preserves_other_changes (test_session.SessionTests.test_model_insertion_preserves_other_changes) ... ok
+test_model_insertion_structure_history (test_session.SessionTests.test_model_insertion_structure_history) ... ok
+test_model_replacement_and_clear_undo (test_session.SessionTests.test_model_replacement_and_clear_undo) ... ok
+test_open_and_typed_original (test_session.SessionTests.test_open_and_typed_original) ... ok
+test_save_no_metadata_and_reopen (test_session.SessionTests.test_save_no_metadata_and_reopen) ... ok
+test_structure_and_failed_edit (test_session.SessionTests.test_structure_and_failed_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK
+--- test_phase4_sources ---
+test_buildall_stages_and_validates_before_publication (test_phase4_sources.Phase4SourcesTests.test_buildall_stages_and_validates_before_publication) ... ok
+test_cleanup_double_consent_and_commit_only (test_phase4_sources.Phase4SourcesTests.test_cleanup_double_consent_and_commit_only) ... ok
+test_cleanup_is_fixed_scope_and_embedded (test_phase4_sources.Phase4SourcesTests.test_cleanup_is_fixed_scope_and_embedded) ... ok
+test_native_cleanup_in_temporary_directory (test_phase4_sources.Phase4SourcesTests.test_native_cleanup_in_temporary_directory) ... skipped 'Native Windows PowerShell cleanup test'
+test_uninstall_ui_and_burn_properties (test_phase4_sources.Phase4SourcesTests.test_uninstall_ui_and_burn_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK (skipped=1)
+--- test_release_packaging ---
+test_bad_binaries_do_not_replace_previous_output (test_release_packaging.ReleasePackagingTests.test_bad_binaries_do_not_replace_previous_output) ... ok
+test_clean_portable_archive (test_release_packaging.ReleasePackagingTests.test_clean_portable_archive) ... ok
+test_publish_and_verify_all_artifacts (test_release_packaging.ReleasePackagingTests.test_publish_and_verify_all_artifacts) ... ok
+test_publish_rolls_back_replaced_files_on_error (test_release_packaging.ReleasePackagingTests.test_publish_rolls_back_replaced_files_on_error) ... ok
+test_reject_unsafe_manifest_entries (test_release_packaging.ReleasePackagingTests.test_reject_unsafe_manifest_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.229s
+
+OK
+
+
+=== Phase 4 Rev2: Linux combined run (timed out; last line incomplete) ===
+test_distribution_and_default_library (test_baseline.BaselineTests.test_distribution_and_default_library) ... ok
+test_bundle_identity_and_chain (test_bundle_sources.BundleSourcesTests.test_bundle_identity_and_chain) ... ok
+test_bundle_log_exists_before_quiet_build (test_bundle_sources.BundleSourcesTests.test_bundle_log_exists_before_quiet_build) ... ok
+test_pinned_payload_and_consent (test_bundle_sources.BundleSourcesTests.test_pinned_payload_and_consent) ... ok
+test_prerequisite_preservation_and_detection (test_bundle_sources.BundleSourcesTests.test_prerequisite_preservation_and_detection) ... ok
+test_clipboard_dispatch (test_cli.CliTests.test_clipboard_dispatch) ... ok
+test_export_and_register_failures (test_cli.CliTests.test_export_and_register_failures) ... ok
+test_export_and_register_model (test_cli.CliTests.test_export_and_register_model) ... ok
+test_failure_codes_and_no_mutation (test_cli.CliTests.test_failure_codes_and_no_mutation) ... ok
+test_gui_dispatch_flags (test_cli.CliTests.test_gui_dispatch_flags) ... ok
+test_info_and_creation (test_cli.CliTests.test_info_and_creation) ... ok
+test_library_operations (test_cli.CliTests.test_library_operations) ... ok
+test_model_document_operations (test_cli.CliTests.test_model_document_operations) ... ok
+test_model_insertion_session_before_save (test_cli.CliTests.test_model_insertion_session_before_save) ... ok
+test_read_operations (test_cli.CliTests.test_read_operations) ... ok
+test_real_headless_process (test_cli.CliTests.test_real_headless_process) ... ok
+test_settings (test_cli.CliTests.test_settings) ... ok
+test_settings_and_session_commands (test_cli.CliTests.test_settings_and_session_commands) ... ok
+test_write_operations (test_cli.CliTests.test_write_operations) ... ok
+test_cli (test_core.CoreTests.test_cli) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_models (test_core.CoreTests.test_models) ... ok
+test_pointer_editing (test_core.CoreTests.test_pointer_editing) ... ok
+test_sidecar_ignored (test_core.CoreTests.test_sidecar_ignored) ... ok
+test_types_and_mixed_arrays (test_core.CoreTests.test_types_and_mixed_arrays) ... ok
+test_validation_report (test_core.CoreTests.test_validation_report) ... ok
+test_copy_controls (test_gui.GuiTests.test_copy_controls) ... ok
+test_editors (test_gui.GuiTests.test_editors) ... ok
+test_export_and_register_selection (test_gui.GuiTests.test_export_and_register_selection) ... ok
+test_export_registration_conflicts_and_errors (test_gui.GuiTests.test_export_registration_conflicts_and_errors) ... ok
+test_library_paths_and_import_path (test_gui.GuiTests.test_library_paths_and_import_path) ... ok
+test_model_columns_and_restore (test_gui.GuiTests.test_model_columns_and_restore) ... ok
+test_model_insertion_marks_direct_container (test_gui.GuiTests.test_model_insertion_marks_direct_container) ... ok
+test_models (test_gui.GuiTests.test_models) ... ok
+test_mouse_file_actions (test_gui.GuiTests.test_mouse_file_actions) ... ok
+test_mouse_models_and_about (test_gui.GuiTests.test_mouse_models_and_about) ... ok
+test_mouse_node_actions (test_gui.GuiTests.test_mouse_node_actions) ... ok
+test_mutation (test_gui.GuiTests.test_mutation) ... ok
+test_no_models (test_gui.GuiTests.test_no_models) ... ok
+test_pointer_dialog_examples (test_gui.GuiTests.test_pointer_dialog_examples) ... ok
+test_saved_document_archive (test_gui.GuiTests.test_saved_document_archive) ... ok
+test_session_lifetime_and_small_menu (test_gui.GuiTests.test_session_lifetime_and_small_menu) ... ok
+test_settings_theme_apply_cancel_defaults (test_gui.GuiTests.test_settings_theme_apply_cancel_defaults) ... ok
+test_theme_persistence_and_override (test_gui.GuiTests.test_theme_persistence_and_override) ... ok
+test_tree_theme_resize (test_gui.GuiTests.test_tree_theme_resize) ... ok
+test_validation_and_toolbar (test_gui.GuiTests.test_validation_and_toolbar) ... ok
+test_view_options_and_menu (test_gui.GuiTests.test_view_options_and_menu) ... ok
+test_existing_directory_and_invalid_settings_are_preserved (test_installed.InstalledTests.test_existing_directory_and_invalid_settings_are_preserved) ... ok
+test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
+test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... ok
+test_help_version_are_side_effect_free (test_installed.InstalledTests.test_help_version_are_side_effect_free) ... ok
+test_overrides_and_custom_paths (test_installed.InstalledTests.test_overrides_and_custom_paths) ... 
+
+=== Remaining groups rerun separately ===
+test_existing_directory_and_invalid_settings_are_preserved (test_installed.InstalledTests.test_existing_directory_and_invalid_settings_are_preserved) ... ok
+test_first_use_and_preservation (test_installed.InstalledTests.test_first_use_and_preservation) ... ok
+test_gui_launcher_selects_installed_mode (test_installed.InstalledTests.test_gui_launcher_selects_installed_mode) ... ok
+test_help_version_are_side_effect_free (test_installed.InstalledTests.test_help_version_are_side_effect_free) ... ok
+test_overrides_and_custom_paths (test_installed.InstalledTests.test_overrides_and_custom_paths) ... ok
+test_portable_and_installed_preferences (test_installed.InstalledTests.test_portable_and_installed_preferences) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 15.678s
+
+OK
+test_archive_restart_independence (test_model_library.LibraryTests.test_archive_restart_independence) ... ok
+test_conflict_invalid_missing (test_model_library.LibraryTests.test_conflict_invalid_missing) ... ok
+test_corrupt_registry_preserved (test_model_library.LibraryTests.test_corrupt_registry_preserved) ... ok
+test_external_registry_conflict (test_model_library.LibraryTests.test_external_registry_conflict) ... ok
+test_import_and_delete_rollback (test_model_library.LibraryTests.test_import_and_delete_rollback) ... ok
+test_import_path_migration (test_model_library.LibraryTests.test_import_path_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+OK
+test_array_paths_rename_duplicate_and_delete (test_session.SessionTests.test_array_paths_rename_duplicate_and_delete) ... ok
+test_import_and_restore (test_session.SessionTests.test_import_and_restore) ... ok
+test_model_insertion_preserves_other_changes (test_session.SessionTests.test_model_insertion_preserves_other_changes) ... ok
+test_model_insertion_structure_history (test_session.SessionTests.test_model_insertion_structure_history) ... ok
+test_model_replacement_and_clear_undo (test_session.SessionTests.test_model_replacement_and_clear_undo) ... ok
+test_open_and_typed_original (test_session.SessionTests.test_open_and_typed_original) ... ok
+test_save_no_metadata_and_reopen (test_session.SessionTests.test_save_no_metadata_and_reopen) ... ok
+test_structure_and_failed_edit (test_session.SessionTests.test_structure_and_failed_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.019s
+
+OK
+test_component_ownership_and_no_data_deletion (test_installer_sources.InstallerSourcesTests.test_component_ownership_and_no_data_deletion) ... ok
+test_initial_theme_only_seeds_absent_settings (test_installer_sources.InstallerSourcesTests.test_initial_theme_only_seeds_absent_settings) ... ok
+test_payload_allowlist_and_versions (test_installer_sources.InstallerSourcesTests.test_payload_allowlist_and_versions) ... ok
+test_runtime_probe_and_maintenance_conditions (test_installer_sources.InstallerSourcesTests.test_runtime_probe_and_maintenance_conditions) ... ok
+test_ui_features_shortcuts_and_user_path (test_installer_sources.InstallerSourcesTests.test_ui_features_shortcuts_and_user_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.019s
+
+OK
+test_buildall_stages_and_validates_before_publication (test_phase4_sources.Phase4SourcesTests.test_buildall_stages_and_validates_before_publication) ... ok
+test_cleanup_double_consent_and_commit_only (test_phase4_sources.Phase4SourcesTests.test_cleanup_double_consent_and_commit_only) ... ok
+test_cleanup_is_fixed_scope_and_embedded (test_phase4_sources.Phase4SourcesTests.test_cleanup_is_fixed_scope_and_embedded) ... ok
+test_native_cleanup_in_temporary_directory (test_phase4_sources.Phase4SourcesTests.test_native_cleanup_in_temporary_directory) ... skipped 'Native Windows PowerShell cleanup test'
+test_uninstall_ui_and_burn_properties (test_phase4_sources.Phase4SourcesTests.test_uninstall_ui_and_burn_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK (skipped=1)
+test_build_python_discovery_source (test_phase4_rev2.Phase4Rev2Tests.test_build_python_discovery_source) ... ok
+test_native_python_selection (test_phase4_rev2.Phase4Rev2Tests.test_native_python_selection) ... skipped 'Native Windows PowerShell selection test'
+test_radio_default_and_theme_precedence (test_phase4_rev2.Phase4Rev2Tests.test_radio_default_and_theme_precedence) ... ok
+test_short_custom_action_targets_and_private_payloads (test_phase4_rev2.Phase4Rev2Tests.test_short_custom_action_targets_and_private_payloads) ... ok
+test_shortcuts_and_per_user_scope (test_phase4_rev2.Phase4Rev2Tests.test_shortcuts_and_per_user_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK (skipped=1)
+test_bad_binaries_do_not_replace_previous_output (test_release_packaging.ReleasePackagingTests.test_bad_binaries_do_not_replace_previous_output) ... ok
+test_clean_portable_archive (test_release_packaging.ReleasePackagingTests.test_clean_portable_archive) ... ok
+test_publish_and_verify_all_artifacts (test_release_packaging.ReleasePackagingTests.test_publish_and_verify_all_artifacts) ... ok
+test_publish_rolls_back_replaced_files_on_error (test_release_packaging.ReleasePackagingTests.test_publish_rolls_back_replaced_files_on_error) ... ok
+test_reject_unsafe_manifest_entries (test_release_packaging.ReleasePackagingTests.test_reject_unsafe_manifest_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.223s
+
+OK
+
+Unique successful tests: 85; Windows-only skipped: 2.

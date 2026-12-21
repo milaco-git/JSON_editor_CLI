@@ -1,4 +1,4 @@
-# JSON_editor_CLI — V1.2.0 (phase 2 MSI source checkpoint)
+# JSON_editor_CLI — V1.2.0 (Phase 4 release candidate source checkpoint)
 
 Generic JSON document editor, GUI and headless CLI. Python 3.10+ and Tkinter for GUI; no third-party Python packages. Independent of XF, VS Code and any IDE.
 
@@ -63,7 +63,7 @@ This explicit operation writes to the configured library. Use a separate test li
 
 ## V1.2.0 phase 1 — installed and portable runtime
 
-The application reports version 1.2.0. The portable entry point and CLI syntax remain compatible. The new installed launchers select a separate user data root under `%LOCALAPPDATA%\JSON_editor_CLI`; seed resources are independent of the portable working library. See [Windows installer development](installers/windows/README.md) for precise layout, first-use behavior, launcher usage, safety limits and remaining installer work. See [V1.2 validation](VALIDATION_V1.2.md). The Phase 2 MSI sources and build scripts are included; the binary must be built and validated on Windows. The Burn EXE is not included.
+The application reports version 1.2.0. The portable entry point and CLI syntax remain compatible. The new installed launchers select a separate user data root under `%LOCALAPPDATA%\JSON_editor_CLI`; seed resources are independent of the portable working library. See [Windows installer development](installers/windows/README.md) for precise layout, first-use behavior, launcher usage, safety limits and remaining installer work. See [V1.2 validation](VALIDATION_V1.2.md). The MSI and Burn sources, optional confirmed data cleanup and BuildAll.cmd release pipeline are included. Native Windows compilation and acceptance of Phase 4 are pending. No installer binaries are included.
 
 ## Build the Windows MSI (phase 2)
 
@@ -74,3 +74,18 @@ From PowerShell on a Windows x64 development machine with WiX 5.0.2 and the pinn
 ```
 
 See [Windows MSI build and acceptance guide](installers/windows/README.md) for native validation, guided install, repair and uninstall. Application/user data separation is retained. The generated MSI requires an existing Python with Tkinter. The build has not yet been executed on native Windows for this source checkpoint.
+
+## V1.2.0 phase 3 — Burn setup sources
+
+Run `.\installers\windows\BuildSetup.cmd` on Windows to build the MSI and an embedded Python prerequisite bundle. The existing MSI-only Build.cmd is unchanged. See [installer guide](installers/windows/README.md#phase-3--burn-setup-source-checkpoint) for prerequisite consent, pinning and acceptance tests. Native Burn validation is pending.
+
+
+## Windows release packaging (Phase 4)
+
+On the Windows development PC with the pinned WiX 5.0.2 toolchain and Python 3.10+:
+
+```powershell
+.\installers\windows\BuildAll.cmd
+```
+
+This builds MSI and Burn in fresh staging, runs native MSI validation, creates a clean portable/source ZIP from an explicit manifest and checks the SHA-256 of all three packages before publishing. See [installer guide](installers/windows/README.md) for individual builds, uninstall options and acceptance procedures. Personal data is preserved by default. Optional cleanup requires two confirmations and is limited to the installed default settings, preferences and Model Library. Python and external libraries remain outside its scope. The Phase 4 packages are unsigned and not yet accepted for publication.

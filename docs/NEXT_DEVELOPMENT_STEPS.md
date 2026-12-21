@@ -1,9 +1,8 @@
 # Next development steps
 
-1. Review phase 2 on `develop/v1.2.0`. Preserve LICENSE, .gitignore, local settings, models and stable tags.
-2. Build the MSI with WiX 5.0.2 on Windows and run `wix msi validate`. Resolve native compiler and ICE diagnostics before installation.
-3. Run full Windows regression suite and the native install/repair/uninstall matrix in the installer guide, with user-data backups or disposable account. Verify a separate higher-version major upgrade. Commit reviewed changes only after acceptance.
-4. Implement Burn prerequisite flow (missing Python/Tkinter, consent and errors), optional explicitly confirmed user-data deletion, complete MSI/EXE/portable packaging, signing decision and checksums.
-5. Publish reviewed release via GitHub; automated GitHub Actions remain deferred pending scope review.
+1. Apply Phase 4 on `develop/v1.2.0`, preserving personal data and stable tags. Remove previous same-version test MSI/Burn using its own uninstall flow and keep data before installing a newly built Phase 4 package.
+2. Run BuildAll.cmd with the pinned WiX 5.0.2 environment. Inspect native MSI validation and all logs. Confirm the three artifacts and SHA-256. Do not distribute unsigned or unvalidated artifacts as an accepted release.
+3. Run 82 Windows tests, including the isolated PowerShell cleanup test, and complete native MSI/Burn acceptance. Test default keep, one checkbox only, both confirmations, cancel, silent default/explicit cleanup, repair, upgrade, custom/external libraries, locked and junction paths. Test a clean offline Windows VM without Python and retain Python on uninstall.
+4. Review the signing decision and validation report; commit and push reviewed source, merge/tag and publish only after acceptance. GitHub Actions remain deferred.
 
 No Drag & Drop, sidecars, persistent provenance or nonstandard JSON types without an explicit new decision.

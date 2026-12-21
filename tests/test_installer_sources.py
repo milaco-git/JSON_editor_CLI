@@ -52,7 +52,8 @@ class InstallerSourcesTests(unittest.TestCase):
 		actions = {a.get('Id'):a for a in self.product.findall('.//w:CustomAction',NS)}
 		command = actions['PrepareRuntimeProbe'].get('Value')
 		self.assertTrue(command.startswith('"[PYTHONDIR]\\python.exe" -I -c "'))
-		code = command.split(' -I -c "',1)[1].split('" "',1)[0]
+		self.assertIn('[RuntimeProbeCode]', command)
+		code = self.product.find('.//w:Property[@Id="RuntimeProbeCode"]', NS).get('Value')
 		compile(code,'<MSI prerequisite probe>','exec')
 		self.assertIn('tkinter.Tk()',code);self.assertIn('pythonw.exe',code)
 		self.assertIn('target.is_relative_to(data)',code)
@@ -72,7 +73,7 @@ class InstallerSourcesTests(unittest.TestCase):
 		self.assertEqual(features['PathFeature'].get('Level'),'1')
 		for shortcut in self.product.findall('.//w:Shortcut',NS):
 			self.assertEqual(shortcut.get('Target'),'[PYTHONDIR]\\pythonw.exe')
-			self.assertIn('[#GuiLauncher]',shortcut.get('Arguments'))
+			self.assertEqual(shortcut.get('Arguments'), '-B "[INSTALLFOLDER]launchers\\json_editor_gui.pyw"')
 		path = self.product.find('.//w:Environment',NS)
 		self.assertEqual(path.get('Name'),'PATH');self.assertEqual(path.get('System'),'no');self.assertEqual(path.get('Permanent'),'no');self.assertEqual(path.get('Part'),'last')
 		self.assertEqual({r.get('Value') for r in self.ui.findall('.//w:RadioButton',NS)},{'dark','light'})

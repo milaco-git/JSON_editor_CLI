@@ -114,3 +114,56 @@ Start-Process -FilePath $pythonw -ArgumentList ('"' + (Join-Path $PWD 'launchers
 
 Use a temporary data root for a clean development test if desired: save `$env:LOCALAPPDATA`, set it to an absolute temporary directory in the same PowerShell session, then restore it after the editor exits. Never delete existing real user data as part of testing. Launchers do not configure PATH themselves. The Phase 2 MSI source extends this runtime; native validation and Burn are still pending.
 
+
+## Phase 3 — Burn setup (source checkpoint)
+
+Build the complete setup on the Windows development PC:
+
+```powershell
+.\installers\windows\BuildSetup.cmd
+```
+
+This downloads the official Python 3.14.11 x64 traditional installer at build time, verifies its published SHA-256 and Authenticode signature (Python Software Foundation), rebuilds the MSI and embeds both packages in a Burn EXE. The pinned release is documented at https://www.python.org/downloads/release/python-31411/. For an already downloaded identical installer, use `BuildSetup.cmd -PythonInstaller "C:\Downloads\python-3.14.11-amd64.exe"`. No executable is included in the source archive. Build.cmd remains MSI-only. Output contains the MSI, Setup EXE and SHA256SUMS.txt for both. Do not distribute output following any failed build: an older EXE might remain alongside a newer MSI. The unsigned setup requires native compilation and validation.
+
+The standard Burn license page explicitly describes conditional Python installation and consent before Install. Python is installed for the current user with Tcl/Tk, without Python PATH or file-association changes. Burn uses standard PythonCore 3.10–3.15 registry presence as a preliminary detection, not a runtime test. A registered interpreter with missing Tk or stale paths may block MSI installation; correct the interpreter in the MSI wizard or repair Python manually. Nonstandard unregistered interpreters are not discovered by Burn; use standalone MSI to select them without installing another Python. The MSI performs the real runtime probe. For interactive install the bundle requests the MSI wizard. Python is permanent: uninstall, rollback, or cancellation after Python setup will not remove it. The user may manage Python separately. Existing user data remains outside installer ownership. Optional explicit data deletion is deferred. Silent/maintenance flows are not yet validated; use interactive setup for acceptance.
+
+Test on a disposable Windows VM or account: existing compatible Python (skip prerequisite), clean machine (install prerequisite with consent), stale registry/missing Tk (fail safely), cancel before and after Python, custom MSI options, launchers, repair, uninstall (retain Python and personal data), standalone MSI-to-bundle transition and upgrade. Test offline on a clean machine to verify the embedded prerequisite is sufficient. Do not uninstall the development Python to simulate a clean machine. Run `Start-Process` with `-Wait -PassThru` and `-log` to collect the Burn log. No native Windows build or bundle execution was performed by the authoring environment.
+
+### Phase 3 revision 2 — build log
+
+The bundle build pre-creates bundle-build.log before invoking WiX. An empty log is valid when WiX succeeds without output. Check the build exit code and generated artifacts; an empty log alone does not establish success.
+
+
+## Phase 4 — optional uninstall cleanup and complete packaging
+
+### Uninstall choices
+
+The MSI maintenance dialog reached by opening the installed version's MSI and choosing Remove, and the Burn repair/uninstall page, have two independent unchecked boxes: remove installed personal data and confirm permanent deletion. Selecting neither or only one preserves data. Direct Windows Apps uninstall flows that bypass the MSI wizard retain data unless both explicit properties are supplied. Standard repair, upgrade, cancellation and rollback do not request cleanup. The bundle passes both properties only on the explicit uninstall action. Close the editor and back up data before any removal. The cleanup runs at MSI commit as the installing user without Python. Its fixed scope is the OS-verified local data directory `%LOCALAPPDATA%\JSON_editor_CLI`: `json_editor_settings.json`, `preferences.json`, and the default `models_lib` subtree. Unknown root entries, custom library directories outside the default subtree, external source documents, portable preferences and Python are never intentionally removed. Nothing follows paths from settings or the model registry. Reparse points or library/initialization locks cause refusal. Unknown files inside the default Model Library are part of the selected library removal. No recursive Remove-Item is used by production cleanup. Close other writers; the script cannot guarantee protection from concurrent non-cooperating path replacement, read-only/locked files or power loss. Cleanup failures are logged and do not reverse a successful application uninstall. Verify the retained/deleted data and MSI log. Deletion is permanent, not sent to Recycle Bin.
+
+For **explicit unattended deletion only** after a backup and confirmation, use both properties/variables. Omit them for the normal safe uninstall. These command paths are examples for native Windows acceptance; their behavior has not been executed in the authoring environment.
+
+```powershell
+# MSI-only installation, using the same installed-version MSI:
+msiexec.exe /x "C:\path\JSON_editor_CLI_v1.2.0.msi" /qn REMOVEEDITORPERSONALDATA=1 CONFIRMEDITORPERSONALDATA=1 /L*v "C:\path\cleanup.log"
+# Burn installation (run the installed-version bundle):
+& "C:\path\JSON_editor_CLI_Setup_v1.2.0.exe" /uninstall /quiet RemovePersonalData=1 ConfirmPersonalData=1 /log "C:\path\setup-cleanup.log"
+```
+
+### Complete build
+
+```powershell
+.\installers\windows\BuildAll.cmd
+# Optional cached official prerequisite and explicit build Python:
+.\installers\windows\BuildAll.cmd -PythonInstaller "C:\Downloads\python-3.14.11-amd64.exe" -PythonExe "C:\Program Files\Python314\python.exe"
+```
+
+Requires the same WiX 5.0.2 and extensions, Windows PowerShell, and Python 3.10+ for portable packaging. Build.cmd and BuildSetup.cmd remain available. BuildAll uses a fresh `build/release-*` staging directory; native `wix msi validate` must succeed before publishing. The version-controlled `resources/portable_manifest.txt` lists every approved source/document/test/resource path. Maintain it when adding files. The portable ZIP uses the clean seed settings and models, never the developer's mutable `models_lib` or `json_editor_settings.json`. It excludes Git internals, output, build caches and unlisted files. ZIP CRC/content and basic binary headers are checked; SHA256SUMS.txt lists the ZIP/MSI/EXE and is checked after publication. `output/logs/` contains the three build/validation logs. Unrelated output files are preserved. Failed compilation or validation does not replace the previous release outputs. A replacement failure attempts to restore previous named files; concurrent builds and abrupt interruption are not a transactional group. Always verify the checksums and require a successful exit before distribution. The MSI and EXE are unsigned; hash checks are integrity checks, not publisher authentication. No real native package is included in this source checkpoint.
+
+### Windows acceptance
+
+The Phase 2/3 development packages share the 1.2.0 ProductCode/version. Uninstall the earlier test package using its original installer first (preserve data), then build/install the Phase 4 candidate. Do not treat same-version reinstall as a major-upgrade test. Keep earlier artifacts separately. Run `python -m unittest discover -s tests -v` (87 tests expected on Windows; the isolated PowerShell cleanup test uses temporary files and a junction, not actual user data). Use a disposable VM/account for irreversible cleanup, old/new package upgrade tests, and offline missing-Python installation. Verify default keep, each opt-in separately, both opt-ins, cancel, repair, silent keep and explicit cleanup, external files and custom libraries, reparse-point refusal, Python retention, and reinstallation. Verify the actual MSI commit-action log, not merely the bundle success screen. Native compilation and execution of Phase 4 are pending.
+
+
+## Phase 4 revision 2 — Windows validation corrections
+
+User log: initial BuildAll failed because Python discovery returned two executables. The manually corrected selection succeeded and built MSI and Burn; native MSI validation then stopped with exit 204 (ICE34 and ICE69 errors, ICE03 and ICE91 warnings). Previous release output was preserved according to the log. Approved corrective requirements 022–030 are addressed at source level. The selector chooses the first real PATH executable and rejects WindowsApps aliases, including explicit aliases. The existing version probe remains mandatory. The radio control now uses an independent defaulted EditorTheme property; INITIALTHEME retains its original explicit > saved > dark precedence and receives the UI selection on Next. Both shortcuts use INSTALLFOLDER-relative launcher arguments. The long fixed runtime and encoded cleanup payloads are stored in private Property table entries and expanded by the existing short type-51 Custom Actions. No cleanup code, consent guards, execution context, rollback behavior, component identities or application modules changed. ICE91 warnings are expected for the deliberately per-user-only package (Scope=perUser and NOT ALLUSERS launch condition); no ICE suppression is introduced. All validation remains enabled. Native compilation, ICE results, theme UI, property expansion and uninstall execution require Windows confirmation. Linux: 85 distinct passes and two Windows-only skips across runs; full run timed out during Installed tests, and remaining groups were rerun. No commit/push performed.

@@ -8,6 +8,13 @@
 		<Property Id="PYTHONDIR" Secure="yes" />
 		<Property Id="INSTALLFOLDER" Secure="yes" />
 		<Property Id="INITIALTHEME" Secure="yes" />
+		<!-- UI-only default; preserve explicit INITIALTHEME and saved installer defaults. -->
+		<Property Id="EditorTheme" Value="dark" />
+		<!-- Fixed private payloads keep CustomAction.Target below the ICE03 limit. -->
+		<Property Id="RuntimeProbeCode" Value="import os,sys,tkinter; from pathlib import Path; assert sys.version_info &gt;= (3,10), 'Python 3.10 or newer required'; assert Path(sys.executable).with_name('pythonw.exe').is_file(), 'pythonw.exe missing'; target,previous,upgrade = (sys.argv.pop(1),sys.argv.pop(1),sys.argv.pop(1)); target=Path(target).resolve(); assert os.environ.get('LOCALAPPDATA'), 'LOCALAPPDATA missing'; data=(Path(os.environ.get('LOCALAPPDATA'))/'JSON_editor_CLI').resolve(); assert not (target.is_relative_to(data) or data.is_relative_to(target)), 'Installation directory overlaps user data'; assert not target.exists() or (target.is_dir() and (not any(target.iterdir()) or (upgrade=='yes' and previous!='none' and target==Path(previous).resolve()))), 'Choose a new or empty installation directory'; window=tkinter.Tk(); window.withdraw(); window.destroy()" />
+		<Property Id="CleanupCommand" Value="$(var.CleanupCommand)" />
+		<Property Id="REMOVEEDITORPERSONALDATA" Secure="yes" />
+		<Property Id="CONFIRMEDITORPERSONALDATA" Secure="yes" />
 		<Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
 		<WixVariable Id="WixUILicenseRtf" Value="$(var.SourceRoot)\installers\windows\resources\License.rtf" />
 		<Property Id="PREVIOUSINSTALLDIR" Secure="yes">
@@ -57,6 +64,7 @@
 		</Property>
 		<CustomAction Id="RestoreInstallDir" Property="INSTALLFOLDER" Value="[PREVIOUSINSTALLDIR]" />
 		<CustomAction Id="DefaultTheme" Property="INITIALTHEME" Value="dark" />
+		<CustomAction Id="InitializeThemeControl" Property="EditorTheme" Value="[INITIALTHEME]" />
 		<CustomAction Id="RestoreTheme" Property="INITIALTHEME" Value="[SAVEDTHEME]" />
 		<CustomAction Id="RestorePython" Property="PYTHONDIR" Value="[SAVEDPYTHONDIR]" />
 		<CustomAction Id="ChoosePY15HKCU" Property="PYTHONDIR" Value="[PY15HKCU]" />
@@ -77,13 +85,17 @@
 		<CustomAction Id="MarkFresh" Property="ISUPGRADE" Value="no" />
 		<CustomAction Id="PreviousPath" Property="PREVIOUSARG" Value="[PREVIOUSINSTALLDIR]\." />
 		<CustomAction Id="NoPreviousPath" Property="PREVIOUSARG" Value="none" />
-		<CustomAction Id="PrepareRuntimeProbe" Property="WixQuietExecCmdLine" Value="&quot;[PYTHONDIR]\python.exe&quot; -I -c &quot;import os,sys,tkinter; from pathlib import Path; assert sys.version_info &gt;= (3,10), 'Python 3.10 or newer required'; assert Path(sys.executable).with_name('pythonw.exe').is_file(), 'pythonw.exe missing'; target,previous,upgrade = (sys.argv.pop(1),sys.argv.pop(1),sys.argv.pop(1)); target=Path(target).resolve(); assert os.environ.get('LOCALAPPDATA'), 'LOCALAPPDATA missing'; data=(Path(os.environ.get('LOCALAPPDATA'))/'JSON_editor_CLI').resolve(); assert not (target.is_relative_to(data) or data.is_relative_to(target)), 'Installation directory overlaps user data'; assert not target.exists() or (target.is_dir() and (not any(target.iterdir()) or (upgrade=='yes' and previous!='none' and target==Path(previous).resolve()))), 'Choose a new or empty installation directory'; window=tkinter.Tk(); window.withdraw(); window.destroy()&quot; &quot;[INSTALLFOLDER]\.&quot; &quot;[PREVIOUSARG]&quot; &quot;[ISUPGRADE]&quot;" />
+		<CustomAction Id="PrepareRuntimeProbe" Property="WixQuietExecCmdLine" Value="&quot;[PYTHONDIR]\python.exe&quot; -I -c &quot;[RuntimeProbeCode]&quot; &quot;[INSTALLFOLDER]\.&quot; &quot;[PREVIOUSARG]&quot; &quot;[ISUPGRADE]&quot;" />
 		<CustomAction Id="VerifyRuntime" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="immediate" Return="check" />
+		<!-- Irreversible cleanup is a commit action, not an installer-owned component. -->
+		<CustomAction Id="PreparePersonalDataRemoval" Property="RemovePersonalDataCommit" Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -EncodedCommand [CleanupCommand]" />
+		<CustomAction Id="RemovePersonalDataCommit" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="commit" Impersonate="yes" Return="ignore" />
 		<InstallUISequence>
 			<Custom Action="RestoreInstallDir" After="AppSearch" Condition="NOT INSTALLFOLDER AND PREVIOUSINSTALLDIR" />
 			<Custom Action="RestoreTheme" After="RestoreInstallDir" Condition="NOT INITIALTHEME AND SAVEDTHEME" />
 			<Custom Action="DefaultTheme" After="RestoreTheme" Condition="NOT INITIALTHEME" />
-			<Custom Action="RestorePython" After="DefaultTheme" Condition="NOT PYTHONDIR AND SAVEDPYTHONDIR" />
+			<Custom Action="InitializeThemeControl" After="DefaultTheme" Condition="INITIALTHEME" />
+			<Custom Action="RestorePython" After="InitializeThemeControl" Condition="NOT PYTHONDIR AND SAVEDPYTHONDIR" />
 			<Custom Action="ChoosePY15HKCU" After="RestorePython" Condition="NOT PYTHONDIR AND PY15HKCU" />
 			<Custom Action="ChoosePY15HKLM" After="ChoosePY15HKCU" Condition="NOT PYTHONDIR AND PY15HKLM" />
 			<Custom Action="ChoosePY14HKCU" After="ChoosePY15HKLM" Condition="NOT PYTHONDIR AND PY14HKCU" />
@@ -122,6 +134,8 @@
 			<Custom Action="NoPreviousPath" After="PreviousPath" Condition="NOT Installed AND NOT PREVIOUSINSTALLDIR" />
 			<Custom Action="PrepareRuntimeProbe" After="NoPreviousPath" Condition="NOT Installed" />
 			<Custom Action="VerifyRuntime" After="PrepareRuntimeProbe" Condition="NOT Installed" />
+			<Custom Action="PreparePersonalDataRemoval" Before="RemovePersonalDataCommit" Condition="Installed AND REMOVE = &quot;ALL&quot; AND REMOVEEDITORPERSONALDATA = &quot;1&quot; AND CONFIRMEDITORPERSONALDATA = &quot;1&quot; AND NOT UPGRADINGPRODUCTCODE AND NOT WIX_UPGRADE_DETECTED AND NOT PATCH AND NOT MSIPATCHREMOVE AND NOT REINSTALL AND NOT DISABLEROLLBACK" />
+			<Custom Action="RemovePersonalDataCommit" Before="InstallFinalize" Condition="Installed AND REMOVE = &quot;ALL&quot; AND REMOVEEDITORPERSONALDATA = &quot;1&quot; AND CONFIRMEDITORPERSONALDATA = &quot;1&quot; AND NOT UPGRADINGPRODUCTCODE AND NOT WIX_UPGRADE_DETECTED AND NOT PATCH AND NOT MSIPATCHREMOVE AND NOT REINSTALL AND NOT DISABLEROLLBACK" />
 		</InstallExecuteSequence>
 		<StandardDirectory Id="LocalAppDataFolder">
 			<Directory Id="ProgramsLocal" Name="Programs">
@@ -374,7 +388,7 @@
 		<StandardDirectory Id="ProgramMenuFolder">
 			<Directory Id="EditorMenu" Name="JSON_editor_CLI">
 				<Component Id="StartMenuShortcut" Guid="39855342-2FB5-5ADC-99E8-64F9333572AB" Bitness="always64">
-					<Shortcut Id="StartMenuShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[#GuiLauncher]&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
+					<Shortcut Id="StartMenuShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[INSTALLFOLDER]launchers\json_editor_gui.pyw&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
 					<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
 					<RemoveFolder Id="RemoveEditorMenu" On="uninstall" />
 				</Component>
@@ -382,7 +396,7 @@
 		</StandardDirectory>
 		<StandardDirectory Id="DesktopFolder">
 			<Component Id="DesktopShortcut" Guid="4218A21C-5112-5C53-B2E7-C1DF2030C51A" Bitness="always64">
-				<Shortcut Id="DesktopShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[#GuiLauncher]&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
+				<Shortcut Id="DesktopShortcutLink" Name="JSON_editor_CLI" Target="[PYTHONDIR]\pythonw.exe" Arguments="-B &quot;[INSTALLFOLDER]launchers\json_editor_gui.pyw&quot;" WorkingDirectory="INSTALLFOLDER" Description="JSON document editor" />
 				<RegistryValue Root="HKCU" Key="Software\JSON_editor_CLI\Installer\Components" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
 			</Component>
 		</StandardDirectory>
